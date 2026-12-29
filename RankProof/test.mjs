@@ -29,3 +29,19 @@ console.log('OK')
 const form=await app.fetch(new Request(origin+'/'),{})
 assert.equal(form.headers.get('referrer-policy'),'same-origin')
 assert.equal(await test({},'','null'),'Forbidden')
+for (const [id,name,gap] of [['bread','성심당',4],['chain','뚜레쥬르',7],['cake','투썸',1],['coffee','메가커피',1]]){
+ const h=await (await app.fetch(new Request(origin+'/check/'+id),{})).text()
+ assert(h.includes('<title>'+name))
+ assert(h.includes('<b>'+gap+'계단</b>'))
+ assert(h.includes('href="https://www.genrank.com/ko-kr/q/'))
+ assert(h.includes('href="https://www.genrank.com/ko-kr/c/places-cafes"'))
+}
+data.points.pop()
+data.weeks=['2026-12-13','2026-12-20','2026-12-27'].map(week_start=>({week_start,methodology_version:'3.1'}))
+data.points=data.weeks.map(({week_start},i)=>({week_start,rank:5-i,entity_id:'x'}))
+const diff=await test()
+assert(diff.includes('1개 중 <b>1개</b>')&&diff.includes('4위 → 3위'))
+data.weeks[0].methodology_version='2.0'
+assert((await test()).includes('일괄 비교는 보류'))
+data.weeks[0].methodology_version='3.1'
+console.log('RankProof regression checks passed')
