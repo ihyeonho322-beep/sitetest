@@ -1,6 +1,10 @@
-# RankProof · ‘성심당 1위’에서 빠진 말
+# RankProof · 브랜드 조합 분석과 광고 문구 교정
 
-[광고 문구 교정실 열기](https://rankproof-bamsil-2027.ihyeonho322.chatgpt.site/) · [시연 영상](https://rankproof-bamsil-2027.ihyeonho322.chatgpt.site/watch)
+[광고 문구 교정실 열기](https://rankproof-bamsil-2027.ihyeonho322.chatgpt.site/check/bread) · [시연 영상](https://rankproof-bamsil-2027.ihyeonho322.chatgpt.site/watch)
+
+[겹침 영수증](https://rankproof-bamsil-2027.ihyeonho322.chatgpt.site/)에서 컴포즈커피와 더벤티를 고른 뒤 스타벅스로 바꿔 보세요. 2026년 12월 27일 주 기준 최근 4주 공개 기록에서 중복을 뺀 답변은 57개에서 67개로 늘어납니다. 15개 브랜드의 확인된 28개 조합을 양방향으로 비교합니다. 표에 없는 조합은 제외합니다. 목표를 정하고 후보를 정렬한 후 CSV로 저장할 수 있습니다.
+
+직접 계산은 POST /pairs에서 분류 검색, 전국 질문 목록, 질문별 결과를 조회합니다. 활성 전국 질문 최대 12개와 최신 주의 동일한 산정 방식으로 집계된 성공 답변에서 상위 20개 브랜드를 비교합니다. 질문별 한도가 차감되며 기본 표본과 기간이 다릅니다.
 
 지난주 배너를 다시 쓰려는 가게 담당자에게 필요한 것은 순위표보다 **어떤 문장을 바꿔야 하는가**입니다. 질문의 범위와 기록이 이어진 기간을 따로 검사합니다.
 
@@ -10,9 +14,13 @@
 2. [뚜레쥬르](https://rankproof-bamsil-2027.ihyeonho322.chatgpt.site/check/chain)의 전체 기록은 10 → 9 → 8위입니다. 이번 주 8위를 세 주에 그대로 적용하면 두 주가 틀립니다. 세 주의 순위 숫자 중 최댓값인 10을 쓰면 ‘3주 연속 10위 이내’가 성립합니다.
 3. 출처 포함 복사, 기기 내 문구 보관, 다음 월요일 캘린더 파일과 치과 기록 PNG를 사용해 보세요. 일정은 사용자가 달력에 추가합니다. 저장한 항목은 같은 브라우저에서만 보입니다.
 
+## 검증 사례
+
+한국판 카페 및 베이커리의 2026년 12월 13일, 20일, 27일 주를 개인 PC에서 공식 API 응답과 대조했습니다. 최신 상위 50개 중 전주와 순위가 달라진 브랜드는 40개, 같은 브랜드는 10개였습니다. 3주 내내 같은 순위였던 브랜드는 7개였습니다. 해당 표본에 한정한 결과입니다.
+
 ## 실제 조회
 
-상단 API 조회에서 개인 키와 한국어 분류를 입력합니다. [GenRank.com API v2 문서](https://www.genrank.com/data/api) · [키 발급](https://www.genrank.com/api-key)
+문구 교정실의 API 조회에서 개인 키와 한국어 분류를 입력합니다. [GenRank.com API v2 문서](https://www.genrank.com/data/api) · [키 발급](https://www.genrank.com/api-key)
 
 - GET https://www.genrank.com/api/v2/categories?language=ko&limit=20&q={검색어}
 - GET https://www.genrank.com/api/v2/categories/{key}/history?language=ko&weeks=3&top=50
@@ -36,7 +44,7 @@ http://127.0.0.1:8787 에서 확인합니다. 배포 시 dist/server/index.js가
 ~~~sh
 site=https://rankproof-bamsil-2027.ihyeonho322.chatgpt.site
 curl -fSL "$site/demo.mp4" -o demo.mp4
-for id in bread cake chain coffee; do curl -fSL "$site/preview/$id.png" -o "$id.png"; done
+for id in bread cake chain coffee pair; do curl -fSL "$site/preview/$id.png" -o "$id.png"; done
 node build.mjs
 ~~~
 

@@ -45,3 +45,19 @@ data.weeks[0].methodology_version='2.0'
 assert((await test()).includes('일괄 비교는 보류'))
 data.weeks[0].methodology_version='3.1'
 console.log('RankProof regression checks passed')
+
+const readPage=async path=>app.fetch(new Request(origin+path),{})
+const root=await (await readPage('/')).text()
+assert(root.includes('id=sum>57개')&&root.includes('id=added>+0개'))
+const pairs=JSON.parse(root.split('const data=')[1].split(',choices=')[0])
+assert.equal(pairs.edges.length,28)
+for(const [i,j,k] of pairs.edges){
+ for(const [a,b] of [[i,j],[j,i]]){
+ const page=await (await readPage('/duo/'+a+'/'+b)).text()
+ assert(page.includes('id=sum>'+(pairs.counts[a]+pairs.counts[b]-k)+'개'))
+ assert(page.includes('id=added>+'+(pairs.counts[b]-k)+'개'))
+ }
+}
+assert.equal((await readPage('/duo/0/0')).status,404)
+assert((await (await readPage('/watch')).text()).includes('/demo.mp4'))
+console.log('56 ordered combinations passed')
