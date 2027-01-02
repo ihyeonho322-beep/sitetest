@@ -1,0 +1,1 @@
+{"type":"module","private":true,"scripts":{"test":"node verify.mjs && node test.mjs","build":"node build.mjs","start":"node serve.mjs"}}

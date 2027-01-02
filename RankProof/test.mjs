@@ -27,7 +27,7 @@ code=200;data.points.push(point)
 assert((await test()).includes('자료가 누락'))
 console.log('OK')
 const form=await app.fetch(new Request(origin+'/'),{})
-assert.equal(form.headers.get('referrer-policy'),'same-origin')
+assert.equal(form.headers.get('referrer-policy'),'no-referrer')
 assert.equal(await test({},'','null'),'Forbidden')
 for (const [id,name,gap] of [['bread','성심당',4],['chain','뚜레쥬르',7],['cake','투썸',1],['coffee','메가커피',1]]){
  const h=await (await app.fetch(new Request(origin+'/check/'+id),{})).text()
@@ -47,7 +47,7 @@ data.weeks[0].methodology_version='3.1'
 console.log('RankProof regression checks passed')
 
 const readPage=async path=>app.fetch(new Request(origin+path),{})
-const root=await (await readPage('/')).text()
+const root=await (await readPage('/pairs-archive')).text()
 assert(root.includes('id=sum>57개')&&root.includes('id=added>+0개'))
 const pairs=JSON.parse(root.split('const data=')[1].split(',choices=')[0])
 assert.equal(pairs.edges.length,28)
@@ -61,3 +61,4 @@ for(const [i,j,k] of pairs.edges){
 assert.equal((await readPage('/duo/0/0')).status,404)
 assert((await (await readPage('/watch')).text()).includes('/demo.mp4'))
 console.log('56 ordered combinations passed')
+

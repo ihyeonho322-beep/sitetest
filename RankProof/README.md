@@ -1,55 +1,29 @@
-# RankProof · 브랜드 조합 분석과 광고 문구 교정
+# RankProof 6 · 사라진 서명
 
-[광고 문구 교정실 열기](https://rankproof-bamsil-2027.ihyeonho322.chatgpt.site/check/bread) · [시연 영상](https://rankproof-bamsil-2027.ihyeonho322.chatgpt.site/watch)
+[게임 시작](https://rankproof-bamsil-2027.ihyeonho322.chatgpt.site/) · [시연 영상](https://rankproof-bamsil-2027.ihyeonho322.chatgpt.site/watch) · [GenRank.com](https://www.genrank.com/)
 
-[겹침 영수증](https://rankproof-bamsil-2027.ihyeonho322.chatgpt.site/)에서 컴포즈커피와 더벤티를 고른 뒤 스타벅스로 바꿔 보세요. 2026년 12월 27일 주 기준 최근 4주 공개 기록에서 중복을 뺀 답변은 57개에서 67개로 늘어납니다. 15개 브랜드의 확인된 28개 조합을 양방향으로 비교합니다. 표에 없는 조합은 제외합니다. 목표를 정하고 후보를 정렬한 후 CSV로 저장할 수 있습니다.
+미디어 수업에서 둘씩 짝지어 푸는 AI 출처 추리 게임. 교사는 추리판과 정답지를 인쇄할 수 있고, 혼자서도 기기 안에서 답변의 주인을 추리할 수 있다. 이 게임은 기록에 있는 후보 중 하나를 맞히는 활동이다. 임의의 글을 쓴 모델을 판별하는 기능은 없다.
 
-직접 계산은 POST /pairs에서 분류 검색, 전국 질문 목록, 질문별 결과를 조회합니다. 활성 전국 질문 최대 12개와 최신 주의 동일한 산정 방식으로 집계된 성공 답변에서 상위 20개 브랜드를 비교합니다. 질문별 한도가 차감되며 기본 표본과 기간이 다릅니다.
+## 30초 체험
+RankProof.html을 브라우저로 연다. 숫자가 3 대 3인 투썸플레이스를 누르고 줄어든 후보를 살펴본다. ‘어떤 단서가 좋을까?’로 최적 질문을 확인하거나 직접 고른다. 결과에서 실제 질문 페이지를 열고 추리 기록을 저장한다. 교실에서는 ‘수업에서 둘이 함께 풀기’를 열어 두 장을 인쇄한다. demo.mp4는 오프라인 공개기록판을 직접 실행해 녹화한 무음 시연이다.
 
-지난주 배너를 다시 쓰려는 가게 담당자에게 필요한 것은 순위표보다 **어떤 문장을 바꿔야 하는가**입니다. 질문의 범위와 기록이 이어진 기간을 따로 검사합니다.
+## 데이터와 계산
+출처: GenRank.com. 2026-12-27 주 v7.3 한국어 공개 질문 세 개의 유효 이름을 언급 순으로 2개, 3개, 3개까지 기록했다. 같은 브랜드의 긴 표기는 줄였다. 네이버 AI탭의 디저트 응답은 화면상 업체명이 없어서 빈 목록으로 두었다. 보관판은 질문별 공개 기록에서 정리한 데이터로 API 원본이 아니다.
+- https://www.genrank.com/ko-kr/q/cafes-transactional-general
+- https://www.genrank.com/ko-kr/q/cafes-best-general-3
+- https://www.genrank.com/ko-kr/q/cafes-best-general-6
 
-## 로그인 없이 확인하기
+서버판은 GET https://www.genrank.com/api/v2/questions/results?language=ko&slugs=cafes-transactional-general,cafes-best-general-3,cafes-best-general-6 로 조회한다. 서버의 GENRANK_API_KEY만 사용한다. 성공 응답의 model_id 교집합과 entity id를 사용한다. 질문 셋의 측정 주와 산정 버전이 일치해야 한다. 새 기록으로 후보와 질문 수, 풀이, 활동지를 함께 계산한다. 주가 바뀌거나 오류가 나도 이전 기록을 최신 결과라고 표시하지 않는다. 원문이 바뀌므로 현재 공식 페이지와 과거 판의 단서가 다를 수 있다.
 
-1. [성심당](https://rankproof-bamsil-2027.ihyeonho322.chatgpt.site/check/bread)에서 개별 빵지순례 질문 1위와 전체 카페 및 베이커리 5위를 비교합니다. 질문을 살리거나 전체 순위를 선택하면 문장과 출처가 함께 바뀝니다. 두 순위의 차이는 범위를 생략한 문구가 얼마나 다르게 읽히는지를 보여 주며 품질 차이가 아닙니다.
-2. [뚜레쥬르](https://rankproof-bamsil-2027.ihyeonho322.chatgpt.site/check/chain)의 전체 기록은 10 → 9 → 8위입니다. 이번 주 8위를 세 주에 그대로 적용하면 두 주가 틀립니다. 세 주의 순위 숫자 중 최댓값인 10을 쓰면 ‘3주 연속 10위 이내’가 성립합니다.
-3. 출처 포함 복사, 기기 내 문구 보관, 다음 월요일 캘린더 파일과 치과 기록 PNG를 사용해 보세요. 일정은 사용자가 달력에 추가합니다. 저장한 항목은 같은 브라우저에서만 보입니다.
-
-## 검증 사례
-
-한국판 카페 및 베이커리의 2026년 12월 13일, 20일, 27일 주를 개인 PC에서 공식 API 응답과 대조했습니다. 최신 상위 50개 중 전주와 순위가 달라진 브랜드는 40개, 같은 브랜드는 10개였습니다. 3주 내내 같은 순위였던 브랜드는 7개였습니다. 해당 표본에 한정한 결과입니다.
-
-## 실제 조회
-
-문구 교정실의 API 조회에서 개인 키와 한국어 분류를 입력합니다. [GenRank.com API v2 문서](https://www.genrank.com/data/api) · [키 발급](https://www.genrank.com/api-key)
-
-- GET https://www.genrank.com/api/v2/categories?language=ko&limit=20&q={검색어}
-- GET https://www.genrank.com/api/v2/categories/{key}/history?language=ko&weeks=3&top=50
-
-서버가 정확히 일치하는 분류 또는 첫 후보를 찾아 조회합니다. 분류명을 확인하세요. 세 주 모두 비교할 수 있는 브랜드 중 전주와 순위가 달라진 것만 골라 지난주 광고를 교정합니다. 누락, 주 간격 불일치, 측정 방식 주 버전 변경은 연속 판정에서 제외합니다. 기준 순위를 저장하면 같은 브랜드를 다시 조회할 때 차이를 보여 줍니다. 현재 상위 50위에서 빠진 브랜드는 집계 대상에 포함되지 않습니다.
-
-키는 같은 출처의 POST 본문으로 받고 서버에서만 Bearer 인증에 사용합니다. 공개판에 운영자 키를 넣지 마세요. 앱은 키를 저장하지 않습니다. 비공개 환경에서는 GENRANK_API_KEY를 서버에 설정할 수 있습니다.
+한 단서는 특정 질문의 앞쪽 이름 목록에 특정 브랜드가 있는지 여부다. 각 후보 집합 S에서 분할되는 단서만 쓴다. D(S) = 1 + min max(D(있음), D(없음)). 한 후보면 0, 구별할 수 없으면 무한대. 6곳은 두 번의 이진 질문으로 모두 구별할 수 없다. 보관판에서 디저트 ‘투썸플레이스’가 Claude, Gemini, 구글 AI 개요와 나머지 세 곳을 나눈다. 양쪽 모두 두 번 안에 끝나는 경로가 있다. 이 최소 횟수는 최악의 경우 기준이고 매주 달라진다.
 
 ## 실행과 검증
+Node 22 이상에서 node build.mjs && node verify.mjs && node test.mjs 실행. node serve.mjs 실행 후 http://127.0.0.1:8787/ 접속. API 키를 코드나 배포물에 넣지 않는다. 키 없는 서버와 HTML은 보관판이다. 서버는 인스턴스 내 최대 1시간 캐시, 일요일 0시 KST 만료, 동시 조회 병합, 실패 시 1분 후 재시도. 1.8초 지연 시 보관판을 먼저 보여준다. 최신 기록 확인을 누르면 변경된 판으로 이동 가능하다. 인스턴스 종료 시 캐시가 초기화된다.
+브라우저 시험은 Python Playwright 및 Chromium에서 python ui.py 실행. 별도 실행 파일은 CHROME 환경변수로 지정한다. demo.py는 시연용으로 보관판에서 같은 답변자가 선택되도록 난수를 고정하며 배포 게임은 매번 섞는다. 녹화에는 FFmpeg가 필요하다.
+dist/server/index.js는 정적 자산을 내장한 Worker다. 기존 v5의 /check/bread 등과 /duo/0/1, /pairs-archive, /lookup, /pairs는 보존했다. 이전 버전 문서는 LEGACY.md에 보관했다. 이전 공유 카드 이미지는 v6 게임에서 사용하지 않는다.
 
-Node.js 22 이상, 외부 npm 패키지 없이 실행합니다. 이 저장소의 RankProof 디렉터리에서 실행하세요.
+## 실제 API 검증
 
-~~~sh
-node test.mjs
-node build.mjs
-node local.mjs
-~~~
+2027년 1월 2일에 2026년 12월 27일 주 자료(7.3)로 검증했다. 세 질문을 조회해 HTTP 200을 받았고 화면에 반영된 데이터와 응답을 대조했다. 6개 모델을 모두 최대 3회 안에 구분했다. 보관판과 API판은 일부 풀이 경로가 다르다. 다른 주차의 결과는 확인하지 않았다.
 
-http://127.0.0.1:8787 에서 확인합니다. 배포 시 dist/server/index.js가 ES 모듈 Worker 진입점입니다. test.mjs는 모의 API로 인증 오류, 누락, 직전 주와의 변동, 직접 링크를 검증합니다. 영상과 공유 그림을 포함하려면 빌드 전에 아래 명령으로 공개 자료를 받습니다.
-
-~~~sh
-site=https://rankproof-bamsil-2027.ihyeonho322.chatgpt.site
-curl -fSL "$site/demo.mp4" -o demo.mp4
-for id in bread cake chain coffee pair; do curl -fSL "$site/preview/$id.png" -o "$id.png"; done
-node build.mjs
-~~~
-
-## 자료와 한계
-
-출처: GenRank.com 한국판. 2026-12-27 주의 [카페 및 베이커리](https://www.genrank.com/ko-kr/c/places-cafes)와 [빵지순례](https://www.genrank.com/ko-kr/q/cafes-best-general-6), [디저트](https://www.genrank.com/ko-kr/q/cafes-best-general-3), [베이커리](https://www.genrank.com/ko-kr/q/cafes-best-general-5), [저가 커피](https://www.genrank.com/ko-kr/q/cafes-transactional-general) 공개 기록, [치과](https://www.genrank.com/ko-kr/c/services-health-dental) API 조회 기록을 사용했습니다. 첫 화면은 고정 사례이고 직접 조회만 최신 응답을 사용합니다. 질문별 결과는 소표본이며 상품 품질, 판매량, 진료 성과나 광고의 적법성을 보증하지 않습니다. 게시 전 원문 주차와 정정을 확인하세요.
-
-ChatGPT 및 Codex로 기획, 화면 설계, 구현, 검증, 시연 제작과 소개 문구를 작업했습니다.
+공개 사이트에서는 개인 키를 저장하지 않고 보관판을 제공한다. API판을 재현하려면 로컬에서 GENRANK_API_KEY 환경 변수를 설정하고 서버를 시작한다. /edition에서 적용 주차와 연결 상태를 볼 수 있다.
