@@ -1,3 +1,4 @@
+import {desk} from './desk.mjs'
 import legacy from './legacy.mjs'
 import {topics,archive,normalize,solve} from './engine.mjs'
 import {render} from './view.mjs'
@@ -35,12 +36,12 @@ export default {async fetch(req,env={}){
  const {week,status}=await edition(env.GENRANK_API_KEY?.trim())
  return Response.json({week,status},{headers:{'cache-control':'no-store'}})
  }
- if(req.method==='GET'&&p==='/'){
+ if(req.method==='GET'&&(p==='/'||p==='/game')){
  const data=await Promise.race([edition(env.GENRANK_API_KEY?.trim()),new Promise(resolve=>setTimeout(()=>resolve({...(cached||archive),status:'응답 지연 · 보관판'}),1800))])
- return new Response(render(data,u.origin),{headers:{'content-type':'text/html;charset=utf-8','cache-control':'no-cache','referrer-policy':'no-referrer','x-content-type-options':'nosniff'}})
+ return new Response((p==='/'?desk:render)(data,u.origin),{headers:{'content-type':'text/html;charset=utf-8','cache-control':'no-cache','referrer-policy':'no-referrer','x-content-type-options':'nosniff'}})
  }
  if(p==='/cover.png'&&poster)return new Response(Uint8Array.from(atob(poster),x=>x.charCodeAt(0)),{headers:{'content-type':'image/png'}})
- if(p==='/watch')return new Response('<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>사라진 서명 · 시연</title><body style="background:#142e2a;color:white;text-align:center;font:16px sans-serif"><h1>사라진 서명</h1><video controls playsinline src="/demo.mp4" style="max-width:100%;max-height:74vh"></video><p>출처: GenRank.com · 2026-12-27 주 보관판</p><a href="/" style="color:white">직접 풀기</a></body></html>',{headers:{'content-type':'text/html;charset=utf-8'}})
+ if(p==='/watch')return new Response('<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 추천 비교실 · 시연</title><body style="background:#142e2a;color:white;text-align:center;font:16px sans-serif"><h1>사라진 서명</h1><video controls playsinline src="/demo.mp4" style="max-width:100%;max-height:74vh"></video><p>출처: GenRank.com · 2026-12-27 주 보관판</p><a href="/" style="color:white">직접 비교하기</a></body></html>',{headers:{'content-type':'text/html;charset=utf-8'}})
  if(p==='/demo.mp4'&&movie){
  const bytes=Uint8Array.from(atob(movie),x=>x.charCodeAt(0)),len=bytes.length
  const m=/^bytes=(\d+)-(\d*)$/.exec(req.headers.get('range')||'')

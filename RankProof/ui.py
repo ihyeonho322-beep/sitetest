@@ -7,7 +7,7 @@ with sync_playwright() as p:
   page=b.new_page(viewport={'width':w,'height':h})
   err=[]
   page.on('pageerror',lambda e:err.append(str(e)))
-  page.goto(Path('RankProof.html').resolve().as_uri())
+  page.goto(Path('Game.html').resolve().as_uri())
   assert not err,err
   def check():
    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')

@@ -1,191 +1,170 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>사라진 서명 · AI 6곳을 3번 안에 찾기 | RankProof</title>
- <meta name="description" content="사라진 서명 · 커피와 빵보다 디저트 하나가 더 많은 AI를 구별할까요? 미디어 수업용 활동지와 해설을 인쇄하세요.">
- <meta property="og:image" content="/cover.png"><meta property="og:title" content="사라진 서명 · RankProof"><style>
- *{box-sizing:border-box}body{margin:0;background:#ebe8dc;color:#162f29;font:16px/1.55 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}main{max-width:900px;margin:auto;padding:18px 26px 45px}nav,.line,header{display:flex;align-items:center;justify-content:space-between;gap:12px}nav{font:bold 13px monospace;letter-spacing:1px;padding-bottom:15px}header{background:#113f36;color:#fff9e8;padding:26px 34px;border-radius:16px 16px 0 0}h1{font:900 clamp(34px,5.8vw,58px)/1.12 serif;letter-spacing:-.06em;margin:12px 0}p{margin:8px 0}header p{max-width:445px}header small{color:#f8cf74;letter-spacing:2px;font-weight:bold}svg{width:23%;flex-shrink:0}article{padding:22px 32px 26px;background:#fffdf4;border-bottom:2px solid #153c34}button{background:#fffdf4;border:1px solid #a9b2a6;color:inherit;font:inherit;cursor:pointer;border-radius:7px;min-height:42px;padding:7px 13px;font-weight:650}button:hover,button.best,.solid{background:#ffcf68;color:#162f29;border-color:#162f29}button:focus-visible,a:focus-visible{outline:3px solid #ba4518}a{color:#075a46;text-underline-offset:3px}h2{font-size:21px;letter-spacing:-.04em;margin:10px 0}small,footer{font-size:13px}#suspects,#options>div>div,.actions{display:flex;flex-wrap:wrap;gap:7px}#suspects span{font-size:14px;font-weight:650;padding:4px 9px;border-radius:3px;background:#d9e9dd}#suspects .out{text-decoration:line-through;color:#787c75;background:#edece4}#turn{font-weight:bold;color:#a1381b}#log div,#proof div{border-bottom:1px dotted #98a99f;padding:7px 0;font-size:14px}#log small{float:right}#log b{color:#a1381b}#ask,#end{margin-top:16px;border-top:2px dashed #b6bcad;padding-top:10px}#options>div{display:flex;gap:14px;margin-top:12px}#options strong{min-width:85px;font-size:15px}#options small{display:block;font-weight:400}#options .clue small{font:12px monospace;display:block;color:#42635c;margin-top:4px}#help{font-size:13px;border:0;text-decoration:underline;background:transparent;padding:0}#hint{font-size:14px;color:#a1381b;font-weight:600}#result{font-size:28px}#proof{margin:15px 0}footer{padding:16px 0}details{border-top:1px solid #a7ad9e;padding:14px 0;font-size:14px}summary{cursor:pointer;font-weight:bold}table{width:100%;border-collapse:collapse;table-layout:fixed}th,td{border:1px solid #b6bcad;padding:7px;font-size:13px;word-break:normal}#paper{display:none}#case{scroll-margin-top:10px}
- @media(max-width:600px){main{padding:10px}header{padding:18px;position:relative;display:block}svg{position:absolute;width:74px;top:10px;right:14px}header p{font-size:14px}header small{font-size:11px}article{padding:15px}#options>div{display:block;margin-top:14px}#options small{display:inline}#options strong{display:block;margin-bottom:5px}#options button{padding:7px 10px;font-size:14px}#suspects span{font-size:12px}h2{font-size:17px}th,td{font-size:11px;padding:4px}#help{font-size:12px}nav{font-size:11px;padding:5px 2px 12px}}
- @media print{main{display:none}#paper{display:block}body{background:white;font-size:14px}#answer{break-before:page}li{margin:5px}h1{font-size:32px}}
- #lab{scroll-margin:12px;background:#fffdf4;border-top:6px solid #e8623f;margin:16px 0}
- #lab h2{font-size:clamp(21px,3vw,29px);line-height:1.32;letter-spacing:-.04em;margin:8px 0}
- .jump{display:block;padding:13px 18px;background:#ffda88;color:#113f36;font-weight:750}
- #switches{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0}
- #switches [aria-pressed=true]{background:#164e40;color:white}
- #switches [aria-pressed=true]:before{content:'✓ '}
- #switches button:disabled{cursor:default}
- #types{display:block;font:bold 36px/1.1 Georgia,serif}
- .metric{padding:14px 0;border-block:1px solid #bebaaa;margin:14px 0}
- .group{padding:12px;border-bottom:1px solid #ded9c6;font-size:14px}
- .group.tied{background:#ffedce}
- .group div{margin-top:4px}
- #task{box-sizing:border-box;width:100%;background:#f7f3e6;border:1px solid #bbb8a9;color:inherit;padding:10px;font:inherit;margin:8px 0}
- #lab a{color:#1a5548}
- </style><main><nav><b>RANKPROOF / 07</b><span id="progress">주간 추리 교실</span></nav>
- <header><div><small>2026-12-27 주  /  카페 편</small><h1>사라진 서명</h1><p>미디어 수업용 추리 게임 · 세 답변의 서명이 지워졌습니다. 브랜드를 눌러 3번 안에 작성한 AI를 찾으세요.</p></div>
- <svg viewBox="0 0 180 144" aria-hidden="true"><g transform="rotate(-10 90 72)"><path fill="#f8edc9" d="M24 9H146V132l-12-7-12 7-12-7-12 7-12-7-12 7-12-7-12 7-12-7-14 7Z"/><path stroke="#153e34" stroke-width="5" d="M38 26h72m-72 12h39m-39 64h48m-48 11h30"/><path fill="#e75c39" d="M8 51h151v42H8z"/><path fill="#fff9e6" d="M41 72q43-37 86 0-43 37-86 0"/><circle cx="84" cy="72" r="17" fill="#143e34"/><circle cx="90" cy="66" r="5" fill="#fff9e6"/></g><path fill="#ffca5c" d="M150 0l5 20 18 5-18 5-5 18-6-18-19-5 19-5Z"/></svg></header>
- <a class="jump" href="#lab">실험하기　커피와 빵보다 디저트 하나가 더 많은 AI를 구별할까요? ↘</a>
- <article id="case"><div class="line"><h2>남은 후보 <span id="count">6 / 6</span></h2><span tabindex="-1" id="turn"></span></div><div id="suspects"></div><div aria-live="polite" id="log"></div>
- <section id="ask"><div class="line"><h2>이 이름이 나왔을까?</h2><button id="help">어떤 단서가 좋을까?</button></div><p id="hint"></p><small>숫자는 ‘있음 : 없음’으로 나뉠 후보 수입니다. 두 수가 비슷한 단서를 골라 보세요.</small><div id="options"></div></section>
- <section hidden id="end"><h2 id="result" tabindex="-1"></h2><p id="why"></p><div id="proof"></div><div class="actions"><button id="fromgame" class="solid">질문을 바꿔 검증하기</button><button id="again">다음 사건</button><button id="save">추리 기록 저장</button></div></section></article>
- <article id="lab">
- <small>실험실　/　2026-12-27 주　·　출처: GenRank.com</small>
- <h2>커피와 빵보다 디저트 하나가 더 많은 AI를 구별할까요?</h2>
- <p>브랜드의 순서를 지우고 이름만 비교합니다. 질문을 켜고 끄면서 같은 조합이 남는지 확인하세요.</p>
- <div id="switches"><button>저가 커피 · 2개</button><button>디저트 · 3개</button><button>빵지순례 · 3개</button></div>
- <div class="metric" aria-live="polite"><small>서로 다른 조합 수 / 비교한 AI 수</small><strong id="types"></strong><p id="verdict"></p></div>
- <div class="actions"><button class="solid" id="dessert">디저트만 보기</button><button id="pair">커피와 빵만 보기</button></div>
- <p><small id="cohort"></small></p>
- <div id="groups"></div>
- <p><small>주제별 앞 2·3·3개 이름을 사용합니다. 이 기록에서만 성립하며 추천 품질을 뜻하지 않습니다.</small></p>
- <details><summary>친구에게 낼 문제 만들기</summary><textarea id="task" aria-label="문제 문구" rows="5" readonly></textarea><button id="copy">문제 복사</button> <span role="status" id="copied"></span></details>
- 
- <a href="#case">추리 게임으로 돌아가기 ↑</a></article>
- <footer>출처: <a href="https://www.genrank.com/ko-kr/c/places-cafes">GenRank.com</a> · 2026-12-27 주 · 보관판 · 오프라인<br><a href="https://www.genrank.com/ko-kr/q/cafes-transactional-general">저가 커피 ↗</a>　<a href="https://www.genrank.com/ko-kr/q/cafes-best-general-3">디저트 ↗</a>　<a href="https://www.genrank.com/ko-kr/q/cafes-best-general-6">빵지순례 ↗</a><p>오프라인판은 위 날짜의 공개 기록으로 진행합니다. 해결 기록은 이 기기에만 남습니다.</p></footer>
- <details><summary>왜 3번일까? · 최소 질문 수와 해설</summary><p>디저트에서 ‘투썸플레이스’ 단서는 3곳과 3곳으로 후보를 나눕니다. 모든 단서를 시험해 더 오래 걸리는 쪽의 질문 수가 최소가 되는 경로를 골랐습니다. 운이 좋으면 더 빨리 끝납니다.</p>디저트 / 투썸플레이스?<ul><li>있음 → 저가 커피 / 더벤티?<ul><li>있음 → <b>Claude</b></li><li>없음 → 디저트 / 빌리엔젤?<ul><li>있음 → <b>Gemini</b></li><li>없음 → <b>구글 AI 개요</b></li></ul></li></ul></li><li>없음 → 저가 커피 / 컴포즈커피?<ul><li>있음 → 저가 커피 / 더벤티?<ul><li>있음 → <b>ChatGPT</b></li><li>없음 → <b>네이버 AI 브리핑</b></li></ul></li><li>없음 → <b>네이버 AI탭</b></li></ul></li></ul></details>
- <details><summary>출제 근거 · 서비스별 단서 원장</summary><p>같은 측정 주와 산정 방식(v7.3)의 기록을 사용합니다. 질문별 유효 브랜드를 언급 순으로 중복 제거하고 앞 2·3·3개만 남겼습니다. ‘없음’은 이 범위 안에서만 해당합니다. 순위나 추천의 강도를 뜻하지 않습니다. 보관판은 공개 질문 화면을 바탕으로 일부 상호를 줄여 표기했습니다.</p><table><thead><tr><th>AI 서비스</th><th><a href="https://www.genrank.com/ko-kr/q/cafes-transactional-general">저가 커피 ↗</a><br>앞 2개</th><th><a href="https://www.genrank.com/ko-kr/q/cafes-best-general-3">디저트 ↗</a><br>앞 3개</th><th><a href="https://www.genrank.com/ko-kr/q/cafes-best-general-6">빵지순례 ↗</a><br>앞 3개</th></tr></thead><tbody><tr><th>ChatGPT</th><td>컴포즈커피 · 더벤티</td><td>노티드 · 빌리엔젤 · 백금당</td><td>성심당 · 이성당 · 맘모스베이커리</td></tr><tr><th>네이버 AI 브리핑</th><td>컴포즈커피 · 메가커피</td><td>벨뷰그릭요거트 · 이미양과자 · 카테고릭</td><td>성심당 · 이성당 · 궁전제과</td></tr><tr><th>Claude</th><td>컴포즈커피 · 더벤티</td><td>투썸플레이스 · 할리스 · 탐앤탐스</td><td>성심당 · 이성당 · 만동제과</td></tr><tr><th>Gemini</th><td>컴포즈커피 · 메가커피</td><td>누데이크 · 투썸플레이스 · 빌리엔젤</td><td>성심당 · 이성당 · 태극당</td></tr><tr><th>구글 AI 개요</th><td>메가커피 · 컴포즈커피</td><td>투썸플레이스 · 할리스 · 스타벅스</td><td>성심당 · 이성당 · 태극당</td></tr><tr><th>네이버 AI탭</th><td>메가커피 · 패스오더</td><td>없음</td><td>애소아소금빵 · 아베베베이커리 · 효자베이커리</td></tr></tbody></table></details>
- <details><summary>수업에서 둘이 함께 풀기</summary><p>활동지와 교사용 풀이가 한 장씩 출력됩니다. 한 사람은 AI 한 곳을 몰래 고르고 다른 사람은 브랜드 하나씩 물어보세요. 답이 같아도 질문 순서에 따라 몇 번이 더 걸리는지 비교해 보세요.</p><button id="print">활동지와 해설 인쇄</button></details>
- </main>
- <section id="paper"><h1>사라진 서명 / 활동지</h1><p>2026-12-27 주 · 출처: GenRank.com · 보관판 · 오프라인</p><p>출제자는 한 행을 비밀리에 고릅니다. 탐정은 질문 주제와 브랜드 하나를 정해 해당 칸에 있는지 묻습니다. 답과 맞지 않는 행을 지워 3번 안에 한 곳만 남기세요.</p><table><thead><tr><th>AI 서비스</th><th><a href="https://www.genrank.com/ko-kr/q/cafes-transactional-general">저가 커피 ↗</a><br>앞 2개</th><th><a href="https://www.genrank.com/ko-kr/q/cafes-best-general-3">디저트 ↗</a><br>앞 3개</th><th><a href="https://www.genrank.com/ko-kr/q/cafes-best-general-6">빵지순례 ↗</a><br>앞 3개</th></tr></thead><tbody><tr><th>ChatGPT</th><td>컴포즈커피 · 더벤티</td><td>노티드 · 빌리엔젤 · 백금당</td><td>성심당 · 이성당 · 맘모스베이커리</td></tr><tr><th>네이버 AI 브리핑</th><td>컴포즈커피 · 메가커피</td><td>벨뷰그릭요거트 · 이미양과자 · 카테고릭</td><td>성심당 · 이성당 · 궁전제과</td></tr><tr><th>Claude</th><td>컴포즈커피 · 더벤티</td><td>투썸플레이스 · 할리스 · 탐앤탐스</td><td>성심당 · 이성당 · 만동제과</td></tr><tr><th>Gemini</th><td>컴포즈커피 · 메가커피</td><td>누데이크 · 투썸플레이스 · 빌리엔젤</td><td>성심당 · 이성당 · 태극당</td></tr><tr><th>구글 AI 개요</th><td>메가커피 · 컴포즈커피</td><td>투썸플레이스 · 할리스 · 스타벅스</td><td>성심당 · 이성당 · 태극당</td></tr><tr><th>네이버 AI탭</th><td>메가커피 · 패스오더</td><td>없음</td><td>애소아소금빵 · 아베베베이커리 · 효자베이커리</td></tr></tbody></table><p>1번째 질문 _________________________　있음 / 없음　 남은 후보 ______</p><p>2번째 질문 _________________________　있음 / 없음　 남은 후보 ______</p><p>3번째 질문 _________________________　있음 / 없음　 남은 후보 ______</p><p>4번째 질문 _________________________　있음 / 없음　 남은 후보 ______</p><p>5번째 질문 _________________________　있음 / 없음　 남은 후보 ______</p><p>6번째 질문 _________________________　있음 / 없음　 남은 후보 ______</p><div id="answer"><h1>교사용 풀이 / 3번 이내</h1><p>출처: GenRank.com · 2026-12-27 주</p>디저트 / 투썸플레이스?<ul><li>있음 → 저가 커피 / 더벤티?<ul><li>있음 → <b>Claude</b></li><li>없음 → 디저트 / 빌리엔젤?<ul><li>있음 → <b>Gemini</b></li><li>없음 → <b>구글 AI 개요</b></li></ul></li></ul></li><li>없음 → 저가 커피 / 컴포즈커피?<ul><li>있음 → 저가 커피 / 더벤티?<ul><li>있음 → <b>ChatGPT</b></li><li>없음 → <b>네이버 AI 브리핑</b></li></ul></li><li>없음 → <b>네이버 AI탭</b></li></ul></li></ul><p>첫 질문으로 가장 자주 등장하는 이름을 고르면 왜 불리할 수 있을까요?</p></div></section>
- <script>(function play(d,topics,solve,esc){
- const {all,clues,plan}=solve(d.rows),limit=plan(all).cost
- const el=id=>document.getElementById(id),word=c=>topics[c.q][0]+' · '+c.brand
- const link=q=>'<a href="https://www.genrank.com/ko-kr/q/'+topics[q][1]+'" target="_blank" rel="noopener noreferrer">'+topics[q][0]+' ↗</a>'
- let left=all,history=[],hint=false,finished=false,caseNo=0
- const key='rp7-'+d.week+'-'+d.rows.map(r=>r.name).join('|')
- let solved=[]
- try{solved=JSON.parse(localStorage.getItem(key)||'[]').filter(x=>all.includes(x))}catch{}
- let order=all.slice()
- for(let i=order.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
- let target=order.find(i=>!solved.includes(i))??order[0]
- function choose(c){
- if(finished)return
- const hit=c.yes.includes(target),before=left.length
- left=left.filter(i=>c.yes.includes(i)===hit)
- history.push({c,hit,before,after:left.length})
- finished=left.length===1||history.length>=limit
- if(finished&&left.length===1&&!solved.includes(target)){solved.push(target);try{localStorage.setItem(key,JSON.stringify(solved))}catch{}}
- draw()
- }
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>RankProof · AI 추천 비교실</title><meta name="description" content="여러 AI의 공통 추천과 한 곳에서만 나온 이름을 찾고, 경쟁 업체와의 노출 차이를 비교하세요.">
+ <meta property="og:image" content="/cover.png"><style>
+ *{box-sizing:border-box}body{background:#f4f3ed;color:#122d31;font:16px/1.55 system-ui,sans-serif;word-break:keep-all;margin:0;overflow-wrap:anywhere}main{max-width:1000px;margin:auto;padding:18px 28px 64px}nav,.pile,#topics,#role,.actions,.place,#tray{display:flex;align-items:center;gap:8px;flex-wrap:wrap}nav{justify-content:space-between;margin-bottom:16px}nav b{font:bold 21px Georgia;letter-spacing:-.8px}nav b:before{content:'◒';color:#007363;margin-right:7px}
+ header{position:relative;background:#103c3c;color:#fffcf1;border-radius:20px;padding:28px 36px;overflow:hidden}svg{position:absolute;right:4%;top:6%;width:29%;height:88%}header small{color:#bbefba;font-size:13px;font-weight:bold;letter-spacing:2px}
+ h1{font-size:clamp(29px,4vw,44px);line-height:1.22;letter-spacing:-.055em;margin:10px 0}header p{color:#dae7df;max-width:66%}p{margin:6px 0 12px;color:#526466}button,select,input,textarea{font:inherit;color:inherit;border:1px solid #c6d1cc;border-radius:9px;background:white;padding:9px 14px;max-width:100%}button,select{cursor:pointer;min-height:42px}button{font-weight:650;font-size:15px}button:hover,button:focus-visible{border-color:#087865;background:#e7f4ee}button[aria-pressed=true],.primary,.primary:hover{background:#07695d;color:white;border-color:#07695d}
+ #topics{margin-top:18px}#topics button:last-child{margin-left:auto;border:1px dashed #09695c}#meta,footer,small,#tray span,.place span{font-size:14px;color:#53686a}#meta{padding:10px 0}a{color:#07695d;text-underline-offset:3px}#role{gap:0;border-bottom:1px solid #bdc9c4}#role button{border:none;border-radius:0;background:none;color:#526466;padding:12px 19px;border-bottom:3px solid transparent}#role [aria-pressed=true]{border-color:#006b5b;color:#006154}
+ article{background:#fff;border-radius:16px;border:1px solid #d6ded8;overflow:hidden}#body,#tray,.actions,details{padding:22px 30px}#tray,.actions,details,section{border-top:1px solid #dce2db}#tray{background:#f1f7ef}#tray b{margin-right:12px}h2,h3{line-height:1.35;letter-spacing:-.04em;margin:0 0 6px}h2{font-size:26px}h3{font-size:19px;margin:18px 0 10px}section{margin-top:24px}
+ label{font-weight:600;font-size:14px;display:inline-block;margin:6px 0;max-width:100%}select{margin-left:5px;background:#f8faf7}
+ .item{display:grid;grid-template-columns:minmax(155px,1fr) 2fr 60px;gap:2px 14px;align-items:center;margin-top:12px}.item small{grid-column:2/4}.bar{height:9px;border-radius:8px;background:#e6eee9}.bar i{display:block;background:#068675;border-radius:8px;height:100%}
+ .note{background:#fff2d2;padding:14px 18px;margin:16px 0;border-radius:10px;font-weight:600}
+ .gain{display:grid;grid-template-columns:150px 40px 1fr}.gain,.place{padding:10px 0;align-items:center;border-bottom:1px solid #edf0eb}.gain strong{color:#007969}.gain button{margin:2px 0}.place a{margin-left:auto}.table{overflow:auto}table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;padding:11px;border-bottom:1px solid #dce3de}th{background:#f2f6f2}summary{cursor:pointer;font-weight:700}footer{padding:18px 0}
+ dialog{border:0;border-radius:16px;max-width:min(92%,610px);padding:24px;color:inherit}dialog::backdrop{background:#092d31aa}input,textarea{width:100%;margin:6px 0}#error{color:#932c20}#play{width:94vw;max-width:960px;height:94vh;padding:10px}iframe{width:100%;height:calc(100% - 50px);border:0}#exit{float:right}#feedback{color:#007363}
+ @media(max-width:680px){main{padding:10px}nav{margin-bottom:10px}header{padding:19px}svg{display:none}header p{max-width:none;font-size:14px}header small{letter-spacing:1px}button,select{font-size:14px;padding:7px 9px}#topics{gap:4px}#topics button{padding:6px;font-size:13px}#role{justify-content:space-around}#role button{padding:10px 2px;font-size:13px}#body,#tray,.actions,details{padding:16px}h2{font-size:22px}.item{grid-template-columns:minmax(116px,1.7fr) 1fr 42px;gap:4px 8px}.item small{grid-column:1/-1}.gain{grid-template-columns:1fr 44px;gap:5px}.gain div{grid-column:1/-1}td,th{padding:7px;font-size:14px}.place span{font-size:13px}#meta{font-size:12px}.place a{font-size:13px}dialog{padding:14px}#role button{flex:1 0 auto}}
+ </style><main>
+ <nav><b>RankProof</b><button id="game">사라진 서명 게임 ↗</button></nav>
+ <header><small>AI 추천 비교실</small><h1>다른 AI에 물어보면<br>어떤 이름이 더 나올까?</h1><p>여러 곳이 함께 추천한 이름과 한 곳만 추천한 이름을 구분해 보세요.</p>
+ <svg viewBox="0 0 260 180" aria-hidden="true"><defs><clipPath id="lens"><circle cx="93" cy="90" r="74"/></clipPath></defs><circle cx="93" cy="90" r="74" fill="#bcedbb"/><circle cx="167" cy="90" r="74" fill="#ffb76a"/><circle cx="167" cy="90" r="74" clip-path="url(#lens)" fill="#fffadf"/><g fill="#143d39"><circle cx="60" cy="76" r="7"/><circle cx="74" cy="109" r="7"/><circle cx="197" cy="87" r="7"/><path d="M130 59Q130 90 153 90Q130 90 130 121Q130 90 107 90Q130 90 130 59Z"/></g></svg></header>
+ <div id="topics"></div><div id="meta"></div>
+ <article><div id="role"></div><div id="body"></div><div id="tray"></div><div class="actions"><button id="copy" class="primary">결과 복사</button><button id="save">비교표 CSV 저장</button><span id="feedback" role="status"></span></div>
+ <details><summary>어떤 이름을 비교했나요?</summary><div id="raw"></div></details></article>
+ <footer><span id="foot"></span> 언급 횟수는 품질이나 판매 순위가 아닙니다. 주제를 바꾸면 담은 후보가 초기화됩니다. </footer>
+ <dialog id="manual"><h2>내가 받은 추천 비교</h2><p>같은 질문에 받은 제품·식당·여행지 이름만 쉼표로 나눠 넣으세요. AI마다 같은 개수로 맞추면 비교하기 좋습니다.</p>
+ <input id="subject" maxlength="72" aria-label="비교 주제" placeholder="예시 · 대전에서 비 오는 날 갈 곳">
+ <textarea id="input" rows="6" aria-label="AI별 추천 이름" placeholder="AI 1: 장소 가, 장소 나&#10;AI 2: 장소 나, 장소 다"></textarea>
+ <small>2~12곳, 한 줄당 최대 50개. 개인정보나 API 키는 넣지 마세요. 새로고침하면 사라집니다.</small><p id="error" role="alert"></p>
+ <button class="primary" id="apply">비교하기</button> <button id="close">닫기</button></dialog>
+ <dialog id="play"><button id="exit">게임 닫기</button><iframe id="frame" title="사라진 서명"></iframe></dialog>
+ </main><script>(function run(d,topics,analyse,game){
+ const $=id=>document.getElementById(id),esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+ const btn=(label,act,id,active=false)=>'<button data-do="'+act+'" data-id="'+id+'" aria-pressed="'+active+'">'+esc(label)+'</button>'
+ const opt=(s,i,j)=>'<option value="'+i+'" '+(i===j?'selected':'')+'>'+esc(s)+'</option>'
+ const unique=l=>[...new Set(l)]
+ let topic=2,mode=0,chosen=[0],mine=0,rival=1,threshold=2,custom=null,basket=new Set(),focusAI=-1
+ const tabs=['소비자','자영업자','마케팅','여행자','연구자']
+ let model,source,context,report
+ const reset=()=>{chosen=[0];mine=0;rival=1;threshold=2;focusAI=-1;basket.clear();draw()}
  function draw(){
- el('count').textContent=left.length+' / '+all.length
- el('progress').textContent='해결한 AI '+solved.length+' / '+all.length
- el('turn').textContent=finished?'사건 종료':'남은 질문 '+(limit-history.length)+'회'
- el('suspects').innerHTML=all.map(i=>'<span class="'+(left.includes(i)?'alive':'out')+'">'+esc(d.rows[i].name)+'</span>').join('')
- el('log').innerHTML=history.map(({c,hit,before,after})=>'<div><b>'+(hit?'있음':'없음')+'</b> '+esc(word(c))+' <small>'+before+' → '+after+'곳</small></div>').join('')
- const options=clues.filter(c=>left.some(i=>c.yes.includes(i))&&left.some(i=>!c.yes.includes(i)))
- const best=plan(left)
- el('ask').hidden=finished;el('end').hidden=!finished
- if(!finished){
- el('help').textContent=hint?'추천 단서 숨기기':'어떤 단서가 좋을까?'
- el('hint').textContent=hint?'추천 단서  '+word(best.c)+' · 어느 쪽이든 최대 '+best.cost+'번이면 구별됩니다.':''
- el('options').innerHTML=''
- for(let i=0;i<topics.length;i++){
- const group=options.filter(c=>c.q===i)
- if(!group.length)continue
- const row=document.createElement('div')
- row.innerHTML='<strong>'+topics[i][0]+' <small>앞 '+topics[i][2]+'개</small></strong>'
- const list=document.createElement('div')
- for(const c of group){
- const b=document.createElement('button'),yes=left.filter(i=>c.yes.includes(i)).length
- b.textContent=c.brand;const split=document.createElement('small');split.textContent=yes+' : '+(left.length-yes);b.append(split)
- b.className='clue'+(hint&&best.c===c?' best':'')
- b.title='있음 '+yes+'곳 / 없음 '+(left.length-yes)+'곳'
- b.onclick=()=>{choose(c);el('case').scrollIntoView({block:'start'});el(finished?'result':'turn').focus({preventScroll:true})}
- list.append(b)
+  const raw=custom?custom.rows:d.rows.map(r=>({name:r.name,list:r.lists[topic]}))
+  model=analyse(raw,chosen)
+  const {rows,counts,gains,covered,pairs,fewest}=model,n=rows.length
+  const title=custom?custom.title:topics[topic][0]
+  source=custom?'':'https://www.genrank.com/ko-kr/q/'+topics[topic][1]
+  context=custom?'직접 입력 · '+title:d.week+' 주 · '+title+' · 앞 '+topics[topic][2]+'개 · '+d.status
+  $('topics').innerHTML=topics.map(([t],i)=>btn(t,'topic',i,!custom&&topic===i)).join('')+btn(custom?'입력 수정':'+ 내 목록','open',0,!!custom)
+  $('role').innerHTML=tabs.map((t,i)=>btn(t,'mode',i,i===mode)).join('')
+  const excluded=raw.filter(r=>!r.list.length).map(r=>r.name)
+  $('meta').innerHTML=esc(context)+' · '+n+'곳'+(excluded.length?' · 빈 목록 제외 '+esc(excluded.join(', ')):'')+(source?'　<a target="_blank" rel="noreferrer" href="'+source+'">출처: GenRank.com ↗</a>':' · 입력한 자료는 이 탭에서만 처리합니다.')
+  $('foot').innerHTML=source?'출처: GenRank.com · 산정 방식 '+esc(d.version)+' · 질문별로 앞쪽 브랜드만 비교합니다. 일부 이름은 간략히 표기했습니다.':'직접 입력한 이름은 공백과 대소문자를 정리하고 같은 목록 안의 중복을 제거합니다. 별칭은 직접 통일해 주세요.'
+  $('save').disabled=!n
+  if(!n){$('body').textContent='비교할 목록이 없습니다. 다른 주제를 선택하세요.';$('raw').innerHTML='';$('tray').innerHTML='';return}
+  if(rival>=counts.length)rival=0
+  const names=counts.map(x=>x.name),uniq=counts.filter(x=>x.by.length===1)
+  const pick=x=>btn((basket.has(x)?'✓ ':'＋ ')+x,'pick',names.indexOf(x),basket.has(x))
+  const chips=l=>l.map(pick).join(' ')
+  const brand=(id,label,j)=>'<label>'+label+' <select id="'+id+'">'+names.map((x,i)=>opt(x,i,j)).join('')+'</select></label>'
+  const head=(a,b)=>'<h2>'+esc(a)+'</h2><p>'+esc(b)+'</p>'
+  const note=s=>'<div class="note">'+esc(s)+'</div>'
+  const matrix=(columns,body)=>'<div class="table"><table><thead><tr>'+columns.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+body.map(row=>'<tr>'+row.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+  const lists=l=>l.map(x=>'<div class="item">'+pick(x.name)+'<div class="bar"><i style="width:'+100*x.by.length/n+'%"></i></div><strong>'+x.by.length+' / '+n+'</strong><small>'+esc(x.by.join(' · '))+'</small></div>').join('')
+  const selectAI=()=>'<div class="pile">'+rows.map((x,i)=>btn(x.name,'ai',i,chosen.includes(i))).join('')+'</div>'
+  const more=()=>{
+   let g=gains[0],ties=gains.filter(x=>x.extra.length===g?.extra.length)
+   return '<section><h3>이미 확인한 AI를 모두 고르세요</h3>'+selectAI()+'<p>이미 찾은 이름　'+chips([...covered])+'</p>'+note('현재 '+covered.size+'개 확보 · '+(g?.extra.length?ties.map(x=>x.name).join(', ')+'에서 각각 최대 '+g.extra.length+'개 추가 가능':'이 표본에서 더 추가할 이름이 없습니다.'))+(fewest.length?'<p><b>목록의 '+counts.length+'개를 모두 보려면 최소 '+fewest.length+'곳 더</b><br>'+esc(fewest.map(x=>x.name).join(' + '))+'<br><small>가능한 조합 중 한 가지입니다. 이 질문의 기록에만 해당합니다.</small></p>':'')+gains.map(x=>'<div class="gain"><b>'+esc(x.name)+'</b><strong>+'+x.extra.length+'</strong><div>'+(chips(x.extra)||'모두 중복')+'</div></div>').join('')+'</section>'
+  }
+  const left=counts[mine],right=counts[rival],gap=rows.filter(r=>!r.list.includes(left.name)&&r.list.includes(right.name)),own=rows.filter(r=>r.list.includes(left.name)&&!r.list.includes(right.name)),both=rows.filter(r=>r.list.includes(left.name)&&r.list.includes(right.name))
+  let html='',headline='',summary=''
+  if(mode===0){
+   const found=counts.filter(x=>x.by.length>=threshold)
+   headline=threshold+'곳 이상에 함께 나온 후보 '+found.length+'개'
+   summary='자주 언급된 이름을 먼저 담고, 이미 본 목록에 없는 후보도 찾아보세요.'
+   html='<label>최소 언급 수 <select id="min">'+rows.map((_,i)=>opt((i+1)+'곳',i+1,threshold)).join('')+'</select></label>'+ (lists(found)||note('조건을 만족하는 후보가 없습니다. 언급 수를 낮춰 보세요.'))+more()
+  }else if(mode===1||mode===2){
+   let owner=mode===1
+   headline=owner?'경쟁 업체만 나온 답변은 어디일까?':'두 브랜드의 노출이 얼마나 겹칠까?'
+   summary=owner?'각 AI의 목록을 비교해 먼저 점검할 질문을 정하세요.':'두 브랜드를 함께 살필 때 추가로 포착하는 AI를 계산합니다.'
+   html='<div class="pile">'+brand('mine',owner?'우리 업체':'기준 브랜드',mine)+brand('rival',owner?'경쟁 업체':'비교 브랜드',rival)+'</div>'
+   if(mine===rival)html+=note('서로 다른 두 이름을 선택하세요. 목록에 없는 업체는 내 목록에 실제 자료를 입력해 비교하세요.')
+   else {
+    let union=both.length+gap.length+own.length
+    headline=owner?'경쟁 업체만 나온 AI '+gap.length+'곳':'두 브랜드를 합치면 '+left.by.length+'곳 → '+union+'곳'
+    html+=note(owner?(gap.length?gap.map(r=>r.name).join(', ')+'의 원문에서 상호 표기와 질문 조건을 대조하세요.':'비교 업체만 등장한 목록은 없습니다.'):'공통 '+both.length+'곳 · 기준만 '+own.length+'곳 · 비교만 '+gap.length+'곳. 노출 단위는 AI 서비스이며 고객 수가 아닙니다.')
+    html+=matrix(['AI',left.name,right.name],rows.map(r=>[r.name,...[left,right].map(x=>r.list.includes(x.name)?'등장':'—')]))
+    if(!owner)html+='<h3>기준 브랜드에 더할 때 늘어나는 AI 수</h3>'+matrix(['비교 후보','추가','겹침'],counts.filter(x=>x!==left).map(x=>[x.name,x.by.filter(y=>!left.by.includes(y)).length,x.by.filter(y=>left.by.includes(y)).length]).sort((a,b)=>b[1]-a[1]))
+    if(owner&&gap.length)html+='<h3>첫 점검 대상 · '+esc(gap[0].name)+'</h3><p>비교한 이름　'+esc(gap[0].list.join(' · '))+'</p><p>① 질문이 내 업종과 지역에 맞는지 확인하세요. ② 원문에서 지점명과 다른 표기도 찾아보세요. ③ 같은 조건으로 다시 물은 뒤 두 목록을 ‘내 목록’에 넣어 비교하세요.</p>'+(source?'<a target="_blank" rel="noreferrer" href="'+source+'">해당 질문 열기 ↗</a>':'')
+    html+=note('— 는 비교 범위에 이름이 없다는 뜻입니다. 누락 원인이나 실제 영업 성과는 이 자료만으로 판단할 수 없습니다.')
+   }
+  }else if(mode===3){
+   const items=uniq.filter(x=>focusAI<0||x.by[0]===rows[focusAI].name)
+   headline='한 곳에서만 찾은 후보 '+items.length+'개'
+   summary='관광지나 음식점 이름을 담아 지도에서 위치와 영업 여부를 확인하세요. 단독 언급은 유명세와 무관합니다.'
+   html='<label>출처 <select id="filter">'+opt('모든 AI',-1,focusAI)+rows.map((x,i)=>opt(x.name,i,focusAI)).join('')+'</select></label>'+items.map(x=>'<div class="place">'+pick(x.name)+'<span>'+esc(x.by[0])+'</span><a href="https://map.naver.com/p/search/'+encodeURIComponent(x.name)+'" rel="noreferrer" target="_blank">지도 검색 ↗</a></div>').join('')+(items.length?'':note('이 조건에 맞는 단독 후보가 없습니다.'))+more()
+  }else{
+   headline='서로 다른 이름 '+counts.length+'개 중 단독 언급 '+uniq.length+'개'
+   summary='같은 질문에서 AI 두 곳의 추천 목록이 얼마나 겹치는지 비교합니다.'
+   html=note('자카드 유사도 = 공통 이름 수 ÷ 중복을 뺀 전체 이름 수. 순서는 무시합니다. 한 질문만으로 추천 편향을 입증할 수 없습니다.')+matrix(['AI','이름 수','단독 언급'],rows.map(r=>[r.name,r.list.length,uniq.filter(x=>x.by.includes(r.name)).length]))+'<h3>AI 조합별 유사도</h3>'+matrix(['비교 대상','공통 / 전체','유사도'],pairs.map(x=>[x.a+' × '+x.b,x.same+' / '+x.total,(100*x.ratio).toFixed(1)+'%']))
+  }
+  $('body').innerHTML=head(headline,summary)+html
+  $('raw').innerHTML=matrix(['AI','비교한 이름'],rows.map(x=>[x.name,x.list.join(' · ')]))
+  $('tray').innerHTML='<b>담은 후보 '+basket.size+'개</b> '+(basket.size?chips([...basket]):'<span>이름을 누르면 이곳에 모입니다.</span>')
+  report=[context,tabs[mode]+' · '+headline,...(mode===1||mode===2?[left.name+' / '+right.name,'비교만 등장 · '+(gap.map(r=>r.name).join(', ')||'없음')]:[]),'담은 후보 · '+[...basket].join(', '),...(mode===0||mode===3?['확인한 AI · '+chosen.map(i=>rows[i].name).join(', '),'전체 후보에 필요한 추가 AI 조합 · '+(fewest.map(x=>x.name).join(' + ')||'없음')]:[]),...rows.map(r=>r.name+' · '+r.list.join(', ')),source].join('\n')
+  $('feedback').textContent=''
+  for(const id of ['min','mine','rival','filter'])if($(id))$(id).onchange=e=>{const x=+e.target.value;if(id==='min')threshold=x;if(id==='mine')mine=x;if(id==='rival')rival=x;if(id==='filter')focusAI=x;draw();$(id).focus({preventScroll:true})}
  }
- row.append(list);el('options').append(row)
+ document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-do]');if(!b)return
+  const a=b.dataset.do,i=+b.dataset.id
+  if(a==='open')return $('manual').showModal()
+  if(a==='topic'){if(!custom&&topic===i)return;topic=i;custom=null;reset();return}
+  if(a==='mode')mode=i
+  if(a==='pick'){const x=model.counts[i].name;basket.has(x)?basket.delete(x):basket.add(x)}
+  if(a==='ai'){if(!chosen.includes(i))chosen.push(i);else if(chosen.length>1)chosen=chosen.filter(k=>k!==i);else return}
+  draw()
+ })
+ $('apply').onclick=()=>{
+  try{
+   const lines=$('input').value.split(/\r?\n/).filter(l=>l.trim())
+   if(lines.length<2||lines.length>12)throw Error('AI별로 한 줄씩 2~12줄을 입력하세요.')
+   const rows=lines.map((l,i)=>{
+    const m=l.match(/^([^:：]{1,45})[:：](.+)$/)
+    if(!m||!m[1].trim())throw Error((i+1)+'번째 줄에 AI 이름과 콜론을 넣어 주세요.')
+    const list=m[2].split(/[,，]/).map(x=>x.trim()).filter(Boolean)
+    if(!list.length||list.length>50||list.some(x=>x.length>90))throw Error((i+1)+'번째 줄에 짧은 이름 1~50개를 넣어 주세요.')
+    return {name:m[1].trim(),list}
+   })
+   if(unique(rows.map(r=>r.name.toLowerCase())).length!==rows.length)throw Error('AI 이름이 중복되었습니다.')
+   custom={title:$('subject').value.trim()||'직접 비교',rows};$('manual').close();reset()
+  }catch(e){$('error').textContent=e.message}
  }
- }else{
- const r=d.rows[target]
- el('result').textContent=(left.length===1?'찾았다! ':'시간 초과 · ')+r.name
- el('why').textContent=left.length===1?history.length+'번 만에 한 곳만 남았습니다.':'아직 '+left.length+'곳이 가능합니다. '+word(best.c)+' 단서로 더 좁힐 수 있었어요.'
- el('proof').innerHTML=r.lists.map((l,i)=>'<div>'+link(i)+' '+esc(l.join(' · ')||'추출된 이름 없음')+'</div>').join('')
+ $('close').onclick=()=>$('manual').close()
+ $('save').onclick=()=>{
+  const {counts,rows,pairs}=model
+  const data=[[context,source],['후보','언급 수','담기',...rows.map(x=>x.name)],...counts.map(x=>[x.name,x.by.length,basket.has(x.name)?1:0,...rows.map(r=>Number(r.list.includes(x.name)))]),[],['AI A','AI B','공통','전체','자카드'],...pairs.map(x=>[x.a,x.b,x.same,x.total,x.ratio.toFixed(5)])]
+  const csv=data.map(row=>row.map(x=>'"'+String(x).replace(/^(?=\s*[=+@-])/,"'").replaceAll('"','""')+'"').join(',')).join('\r\n')
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));a.download='RankProof.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
  }
- }
- if(el('refresh'))el('refresh').onclick=async()=>{
- const b=el('refresh'),s=el('status');b.disabled=true;s.textContent='같은 주의 답변을 확인 중입니다.'
- const timer=setTimeout(()=>s.textContent='응답이 늦습니다. 지금 문제는 계속 풀 수 있어요.',1200)
- try{
- const r=await fetch('/edition',{signal:AbortSignal.timeout(8500)})
- if(!r.ok)throw Error()
- const v=await r.json()
- s.textContent=v.week+' 주 · '+v.status
- if(v.week!==d.week||v.status!==d.status){
- const a=document.createElement('a');a.href='/';a.textContent=' 새로 시작하기';s.append(a)
- }
- }catch{s.textContent='연결 실패 · 진행 중인 기록을 유지합니다.'}
- finally{clearTimeout(timer);b.disabled=false}
- }
- el('help').onclick=()=>{hint=!hint;draw()}
- el('again').onclick=()=>{caseNo++;const other=order.filter(i=>i!==target);target=other.find(i=>!solved.includes(i))??other[caseNo%other.length];left=all;history=[];hint=false;finished=false;draw();el('case').scrollIntoView()}
- el('print').onclick=()=>window.print()
- el('save').onclick=()=>{
- const rows=['사라진 서명 / '+d.week+' 주 / '+d.status,'출처: GenRank.com',...history.map(({c,hit,before,after})=>word(c)+' '+(hit?'있음':'없음')+' '+before+' → '+after),'정답: '+d.rows[target].name,el('why').textContent,...topics.map(([name,slug],i)=>name+' '+d.rows[target].lists[i].join(', ')+' https://www.genrank.com/ko-kr/q/'+slug)]
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.join('\n')],{type:'text/plain;charset=utf-8'}));a.download='RankProof-'+d.week+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
- }
+ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(report);$('feedback').textContent='복사했습니다.'}catch{prompt('결과를 복사하세요.',report)}}
+ $('game').onclick=()=>{if(!$('frame').srcdoc)$('frame').srcdoc=game;$('play').showModal()}
+ $('exit').onclick=()=>$('play').close()
  draw()
-})({"week":"2026-12-27","version":"7.3","rows":[{"name":"ChatGPT","lists":[["컴포즈커피","더벤티"],["노티드","빌리엔젤","백금당"],["성심당","이성당","맘모스베이커리"]]},{"name":"네이버 AI 브리핑","lists":[["컴포즈커피","메가커피"],["벨뷰그릭요거트","이미양과자","카테고릭"],["성심당","이성당","궁전제과"]]},{"name":"Claude","lists":[["컴포즈커피","더벤티"],["투썸플레이스","할리스","탐앤탐스"],["성심당","이성당","만동제과"]]},{"name":"Gemini","lists":[["컴포즈커피","메가커피"],["누데이크","투썸플레이스","빌리엔젤"],["성심당","이성당","태극당"]]},{"name":"구글 AI 개요","lists":[["메가커피","컴포즈커피"],["투썸플레이스","할리스","스타벅스"],["성심당","이성당","태극당"]]},{"name":"네이버 AI탭","lists":[["메가커피","패스오더"],[],["애소아소금빵","아베베베이커리","효자베이커리"]]}],"status":"보관판 · 오프라인"},[["저가 커피","cafes-transactional-general",2],["디저트","cafes-best-general-3",3],["빵지순례","cafes-best-general-6",3]],function solve(rows){
- const all=rows.map((_,i)=>i),clues=[]
- rows[0].lists.forEach((_,q)=>{
- for(const brand of new Set(rows.flatMap(r=>r.lists[q]))){
- const yes=all.filter(i=>rows[i].lists[q].includes(brand))
- if(yes.length&&yes.length<rows.length)clues.push({q,brand,yes})}})
- const memo=new Map()
- function plan(left){
- if(left.length<=1)return {cost:0}
- const key=left.join(',')
- if(memo.has(key))return memo.get(key)
- let best={cost:Infinity,balance:Infinity}
- for(const c of clues){
- const a=left.filter(i=>c.yes.includes(i)),b=left.filter(i=>!c.yes.includes(i))
- if(!a.length||!b.length)continue
- const cost=1+Math.max(plan(a).cost,plan(b).cost),balance=Math.abs(a.length-b.length)
- if(cost<best.cost||cost===best.cost&&balance<best.balance)best={cost,c,balance}
+})({"week":"2026-12-27","version":"7.3","rows":[{"name":"ChatGPT","lists":[["컴포즈커피","더벤티"],["노티드","빌리엔젤","백금당"],["성심당","이성당","맘모스베이커리"]]},{"name":"네이버 AI 브리핑","lists":[["컴포즈커피","메가커피"],["벨뷰그릭요거트","이미양과자","카테고릭"],["성심당","이성당","궁전제과"]]},{"name":"Claude","lists":[["컴포즈커피","더벤티"],["투썸플레이스","할리스","탐앤탐스"],["성심당","이성당","만동제과"]]},{"name":"Gemini","lists":[["컴포즈커피","메가커피"],["누데이크","투썸플레이스","빌리엔젤"],["성심당","이성당","태극당"]]},{"name":"구글 AI 개요","lists":[["메가커피","컴포즈커피"],["투썸플레이스","할리스","스타벅스"],["성심당","이성당","태극당"]]},{"name":"네이버 AI탭","lists":[["메가커피","패스오더"],[],["애소아소금빵","아베베베이커리","효자베이커리"]]}],"status":"보관판 · 오프라인"},[["저가 커피","cafes-transactional-general",2],["디저트","cafes-best-general-3",3],["빵지순례","cafes-best-general-6",3]],function analyse(raw,indices){
+ const clean=s=>s.normalize('NFC').trim().replace(/\s+/g,' ')
+ const dict=new Map()
+ const rows=raw.map(r=>({name:r.name,list:[...new Set(r.list.map(clean).filter(Boolean).map(x=>{
+  const k=x.toLowerCase()
+  if(!dict.has(k))dict.set(k,x)
+  return dict.get(k)
+ }))]})).filter(r=>r.list.length)
+ const selected=rows.filter((_,i)=>indices.includes(i))
+ const covered=new Set(selected.flatMap(r=>r.list))
+ const counts=[...dict.values()].map(name=>({name,by:rows.filter(r=>r.list.includes(name)).map(r=>r.name)})).sort((a,b)=>b.by.length-a.by.length)
+ const gains=rows.map((r,i)=>({...r,i,extra:r.list.filter(x=>!covered.has(x))})).filter(r=>!indices.includes(r.i)).sort((a,b)=>b.extra.length-a.extra.length)
+ const pairs=rows.flatMap((r,i)=>rows.slice(i+1).map(s=>{
+  const same=r.list.filter(x=>s.list.includes(x)).length,total=new Set([...r.list,...s.list]).size
+  return {a:r.name,b:s.name,same,total,ratio:same/total}
+ })).sort((x,y)=>y.ratio-x.ratio)
+ // Search at most 2^11 subsets for 12 inputs and a nonempty starting set.
+ const todo=new Set(counts.map(x=>x.name).filter(x=>!covered.has(x)))
+ let fewest=gains.filter(g=>g.extra.length)
+ function cover(i,left,taken){
+  if(!left.size){if(taken.length<fewest.length)fewest=taken;return}
+  if(i>=gains.length||taken.length+1>=fewest.length)return
+  const remaining=new Set(left)
+  for(const x of gains[i].extra)remaining.delete(x)
+  if(remaining.size<left.size)cover(i+1,remaining,[...taken,gains[i]])
+  cover(i+1,left,taken)
  }
- memo.set(key,best);return best
- }
- return {all,clues,plan}
-},function esc(v){return String(v).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]))});(function experiment(d,topics,compare,esc,start,base){
- const el=id=>document.getElementById(id)
- const archivePage=base&&location.pathname.startsWith('/lab/')
- const address=m=>base+'/lab/'+d.week+'/'+m
- const initial=()=>/^#lab-[1-7]$/.test(location.hash)?Number(location.hash.at(-1)):start
- let mask=initial()
- function show(m){
-  mask=m
-  const {groups,valid,excluded}=compare(d.rows,m)
-  const ties=groups.filter(g=>g.length>1)
-  const names=topics.filter((_,i)=>m&(1<<i)).map(t=>t[0]).join(' + ')
-  el('types').textContent=groups.length+' / '+valid.length
-  el('verdict').textContent=valid.length<2?'비교할 기록이 부족합니다.':ties.length?ties.map(g=>g.map(r=>r.name).join(' · ')).join(' / ')+'의 조합이 같습니다.':'선택한 질문으로 모든 조합이 갈립니다.'
-  el('cohort').textContent=valid.length+'곳을 같은 조건으로 비교합니다. '+(excluded.length?'빈 목록 제외 · '+excluded.join(', '):'')
-  el('switches').querySelectorAll('button').forEach((b,i)=>{
-   b.setAttribute('aria-pressed',String(!!(m&(1<<i))))
-   b.disabled=m===(1<<i)
-  })
-  el('groups').innerHTML=groups.sort((a,b)=>b.length-a.length).map((g,i)=>
-   '<div class="group '+(g.length>1?'tied':'')+'"><b>'+String(i+1).padStart(2,'0')+'　'+g.map(r=>esc(r.name)).join(' · ')+'</b>'+
-   g[0].lists.map((l,j)=>m&(1<<j)?'<div><a target="_blank" rel="noopener noreferrer" href="https://www.genrank.com/ko-kr/q/'+topics[j][1]+'">'+topics[j][0]+' ↗</a>　'+l.slice().sort().map(esc).join(' · ')+'</div>':'').join('')+'</div>').join('')
-  el('task').value=d.week+' 주 • '+names+'\n브랜드 순서를 지우면 AI '+valid.length+'곳은 몇 가지 조합으로 나뉠까요? 어떤 질문을 바꾸면 결과가 달라질까요?\n'+(base&&d.status!=='API 확인판'?address(m):'선택한 주제에서 브랜드의 포함 여부만 비교하세요.')+'\n출처: GenRank.com'
-  el('copied').textContent=''
-  if(archivePage&&location.pathname!==new URL(address(m)).pathname)history.replaceState(null,'',address(m))
- }
- el('switches').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>show(mask^(1<<i)))
- el('dessert').onclick=()=>show(2)
- el('pair').onclick=()=>show(5)
- el('copy').onclick=async()=>{
-  const t=el('task')
-  try{await navigator.clipboard.writeText(t.value);el('copied').textContent='문제를 복사했습니다.'}
-  catch{t.focus();t.select();el('copied').textContent='선택한 내용을 복사하세요.'}
- }
- el('fromgame').onclick=()=>{show(5);el('lab').scrollIntoView()}
- show(mask)
- if(archivePage)el('lab').scrollIntoView()
-})({"week":"2026-12-27","version":"7.3","rows":[{"name":"ChatGPT","lists":[["컴포즈커피","더벤티"],["노티드","빌리엔젤","백금당"],["성심당","이성당","맘모스베이커리"]]},{"name":"네이버 AI 브리핑","lists":[["컴포즈커피","메가커피"],["벨뷰그릭요거트","이미양과자","카테고릭"],["성심당","이성당","궁전제과"]]},{"name":"Claude","lists":[["컴포즈커피","더벤티"],["투썸플레이스","할리스","탐앤탐스"],["성심당","이성당","만동제과"]]},{"name":"Gemini","lists":[["컴포즈커피","메가커피"],["누데이크","투썸플레이스","빌리엔젤"],["성심당","이성당","태극당"]]},{"name":"구글 AI 개요","lists":[["메가커피","컴포즈커피"],["투썸플레이스","할리스","스타벅스"],["성심당","이성당","태극당"]]},{"name":"네이버 AI탭","lists":[["메가커피","패스오더"],[],["애소아소금빵","아베베베이커리","효자베이커리"]]}],"status":"보관판 · 오프라인"},[["저가 커피","cafes-transactional-general",2],["디저트","cafes-best-general-3",3],["빵지순례","cafes-best-general-6",3]],function compare(rows,mask){
- const valid=rows.filter(r=>r.lists.length===3&&r.lists.every(l=>l.length))
- const groups=new Map()
- for(const r of valid){
-  const key=JSON.stringify(r.lists.map((l,i)=>mask&(1<<i)?[...new Set(l)].sort():null))
-  if(!groups.has(key))groups.set(key,[])
-  groups.get(key).push(r)
- }
- return {valid,groups:[...groups.values()],excluded:rows.filter(r=>!valid.includes(r)).map(r=>r.name)}
-},function esc(v){return String(v).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]))},5,"")</script></html>
+ cover(0,todo,[])
+ return {rows,covered,counts,gains,pairs,fewest}
+},"\u003c!doctype html>\u003chtml lang=\"ko\">\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\u003ctitle>사라진 서명 · AI 6곳을 3번 안에 찾기 | RankProof\u003c/title>\n \u003cmeta name=\"description\" content=\"사라진 서명 · 커피와 빵보다 디저트 하나가 더 많은 AI를 구별할까요? 미디어 수업용 활동지와 해설을 인쇄하세요.\">\n \u003cmeta property=\"og:image\" content=\"/cover.png\">\u003cmeta property=\"og:title\" content=\"사라진 서명 · RankProof\">\u003cstyle>\n *{box-sizing:border-box}body{margin:0;background:#ebe8dc;color:#162f29;font:16px/1.55 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}main{max-width:900px;margin:auto;padding:18px 26px 45px}nav,.line,header{display:flex;align-items:center;justify-content:space-between;gap:12px}nav{font:bold 13px monospace;letter-spacing:1px;padding-bottom:15px}header{background:#113f36;color:#fff9e8;padding:26px 34px;border-radius:16px 16px 0 0}h1{font:900 clamp(34px,5.8vw,58px)/1.12 serif;letter-spacing:-.06em;margin:12px 0}p{margin:8px 0}header p{max-width:445px}header small{color:#f8cf74;letter-spacing:2px;font-weight:bold}svg{width:23%;flex-shrink:0}article{padding:22px 32px 26px;background:#fffdf4;border-bottom:2px solid #153c34}button{background:#fffdf4;border:1px solid #a9b2a6;color:inherit;font:inherit;cursor:pointer;border-radius:7px;min-height:42px;padding:7px 13px;font-weight:650}button:hover,button.best,.solid{background:#ffcf68;color:#162f29;border-color:#162f29}button:focus-visible,a:focus-visible{outline:3px solid #ba4518}a{color:#075a46;text-underline-offset:3px}h2{font-size:21px;letter-spacing:-.04em;margin:10px 0}small,footer{font-size:13px}#suspects,#options>div>div,.actions{display:flex;flex-wrap:wrap;gap:7px}#suspects span{font-size:14px;font-weight:650;padding:4px 9px;border-radius:3px;background:#d9e9dd}#suspects .out{text-decoration:line-through;color:#787c75;background:#edece4}#turn{font-weight:bold;color:#a1381b}#log div,#proof div{border-bottom:1px dotted #98a99f;padding:7px 0;font-size:14px}#log small{float:right}#log b{color:#a1381b}#ask,#end{margin-top:16px;border-top:2px dashed #b6bcad;padding-top:10px}#options>div{display:flex;gap:14px;margin-top:12px}#options strong{min-width:85px;font-size:15px}#options small{display:block;font-weight:400}#options .clue small{font:12px monospace;display:block;color:#42635c;margin-top:4px}#help{font-size:13px;border:0;text-decoration:underline;background:transparent;padding:0}#hint{font-size:14px;color:#a1381b;font-weight:600}#result{font-size:28px}#proof{margin:15px 0}footer{padding:16px 0}details{border-top:1px solid #a7ad9e;padding:14px 0;font-size:14px}summary{cursor:pointer;font-weight:bold}table{width:100%;border-collapse:collapse;table-layout:fixed}th,td{border:1px solid #b6bcad;padding:7px;font-size:13px;word-break:normal}#paper{display:none}#case{scroll-margin-top:10px}\n @media(max-width:600px){main{padding:10px}header{padding:18px;position:relative;display:block}svg{position:absolute;width:74px;top:10px;right:14px}header p{font-size:14px}header small{font-size:11px}article{padding:15px}#options>div{display:block;margin-top:14px}#options small{display:inline}#options strong{display:block;margin-bottom:5px}#options button{padding:7px 10px;font-size:14px}#suspects span{font-size:12px}h2{font-size:17px}th,td{font-size:11px;padding:4px}#help{font-size:12px}nav{font-size:11px;padding:5px 2px 12px}}\n @media print{main{display:none}#paper{display:block}body{background:white;font-size:14px}#answer{break-before:page}li{margin:5px}h1{font-size:32px}}\n #lab{scroll-margin:12px;background:#fffdf4;border-top:6px solid #e8623f;margin:16px 0}\n #lab h2{font-size:clamp(21px,3vw,29px);line-height:1.32;letter-spacing:-.04em;margin:8px 0}\n .jump{display:block;padding:13px 18px;background:#ffda88;color:#113f36;font-weight:750}\n #switches{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0}\n #switches [aria-pressed=true]{background:#164e40;color:white}\n #switches [aria-pressed=true]:before{content:'✓ '}\n #switches button:disabled{cursor:default}\n #types{display:block;font:bold 36px/1.1 Georgia,serif}\n .metric{padding:14px 0;border-block:1px solid #bebaaa;margin:14px 0}\n .group{padding:12px;border-bottom:1px solid #ded9c6;font-size:14px}\n .group.tied{background:#ffedce}\n .group div{margin-top:4px}\n #task{box-sizing:border-box;width:100%;background:#f7f3e6;border:1px solid #bbb8a9;color:inherit;padding:10px;font:inherit;margin:8px 0}\n #lab a{color:#1a5548}\n \u003c/style>\u003cmain>\u003cnav>\u003cb>RANKPROOF / 07\u003c/b>\u003cspan id=\"progress\">주간 추리 교실\u003c/span>\u003c/nav>\n \u003cheader>\u003cdiv>\u003csmall>2026-12-27 주  /  카페 편\u003c/small>\u003ch1>사라진 서명\u003c/h1>\u003cp>미디어 수업용 추리 게임 · 세 답변의 서명이 지워졌습니다. 브랜드를 눌러 3번 안에 작성한 AI를 찾으세요.\u003c/p>\u003c/div>\n \u003csvg viewBox=\"0 0 180 144\" aria-hidden=\"true\">\u003cg transform=\"rotate(-10 90 72)\">\u003cpath fill=\"#f8edc9\" d=\"M24 9H146V132l-12-7-12 7-12-7-12 7-12-7-12 7-12-7-12 7-12-7-14 7Z\"/>\u003cpath stroke=\"#153e34\" stroke-width=\"5\" d=\"M38 26h72m-72 12h39m-39 64h48m-48 11h30\"/>\u003cpath fill=\"#e75c39\" d=\"M8 51h151v42H8z\"/>\u003cpath fill=\"#fff9e6\" d=\"M41 72q43-37 86 0-43 37-86 0\"/>\u003ccircle cx=\"84\" cy=\"72\" r=\"17\" fill=\"#143e34\"/>\u003ccircle cx=\"90\" cy=\"66\" r=\"5\" fill=\"#fff9e6\"/>\u003c/g>\u003cpath fill=\"#ffca5c\" d=\"M150 0l5 20 18 5-18 5-5 18-6-18-19-5 19-5Z\"/>\u003c/svg>\u003c/header>\n \u003ca class=\"jump\" href=\"#lab\">실험하기　커피와 빵보다 디저트 하나가 더 많은 AI를 구별할까요? ↘\u003c/a>\n \u003carticle id=\"case\">\u003cdiv class=\"line\">\u003ch2>남은 후보 \u003cspan id=\"count\">6 / 6\u003c/span>\u003c/h2>\u003cspan tabindex=\"-1\" id=\"turn\">\u003c/span>\u003c/div>\u003cdiv id=\"suspects\">\u003c/div>\u003cdiv aria-live=\"polite\" id=\"log\">\u003c/div>\n \u003csection id=\"ask\">\u003cdiv class=\"line\">\u003ch2>이 이름이 나왔을까?\u003c/h2>\u003cbutton id=\"help\">어떤 단서가 좋을까?\u003c/button>\u003c/div>\u003cp id=\"hint\">\u003c/p>\u003csmall>숫자는 ‘있음 : 없음’으로 나뉠 후보 수입니다. 두 수가 비슷한 단서를 골라 보세요.\u003c/small>\u003cdiv id=\"options\">\u003c/div>\u003c/section>\n \u003csection hidden id=\"end\">\u003ch2 id=\"result\" tabindex=\"-1\">\u003c/h2>\u003cp id=\"why\">\u003c/p>\u003cdiv id=\"proof\">\u003c/div>\u003cdiv class=\"actions\">\u003cbutton id=\"fromgame\" class=\"solid\">질문을 바꿔 검증하기\u003c/button>\u003cbutton id=\"again\">다음 사건\u003c/button>\u003cbutton id=\"save\">추리 기록 저장\u003c/button>\u003c/div>\u003c/section>\u003c/article>\n \u003carticle id=\"lab\">\n \u003csmall>실험실　/　2026-12-27 주　·　출처: GenRank.com\u003c/small>\n \u003ch2>커피와 빵보다 디저트 하나가 더 많은 AI를 구별할까요?\u003c/h2>\n \u003cp>브랜드의 순서를 지우고 이름만 비교합니다. 질문을 켜고 끄면서 같은 조합이 남는지 확인하세요.\u003c/p>\n \u003cdiv id=\"switches\">\u003cbutton>저가 커피 · 2개\u003c/button>\u003cbutton>디저트 · 3개\u003c/button>\u003cbutton>빵지순례 · 3개\u003c/button>\u003c/div>\n \u003cdiv class=\"metric\" aria-live=\"polite\">\u003csmall>서로 다른 조합 수 / 비교한 AI 수\u003c/small>\u003cstrong id=\"types\">\u003c/strong>\u003cp id=\"verdict\">\u003c/p>\u003c/div>\n \u003cdiv class=\"actions\">\u003cbutton class=\"solid\" id=\"dessert\">디저트만 보기\u003c/button>\u003cbutton id=\"pair\">커피와 빵만 보기\u003c/button>\u003c/div>\n \u003cp>\u003csmall id=\"cohort\">\u003c/small>\u003c/p>\n \u003cdiv id=\"groups\">\u003c/div>\n \u003cp>\u003csmall>주제별 앞 2·3·3개 이름을 사용합니다. 이 기록에서만 성립하며 추천 품질을 뜻하지 않습니다.\u003c/small>\u003c/p>\n \u003cdetails>\u003csummary>친구에게 낼 문제 만들기\u003c/summary>\u003ctextarea id=\"task\" aria-label=\"문제 문구\" rows=\"5\" readonly>\u003c/textarea>\u003cbutton id=\"copy\">문제 복사\u003c/button> \u003cspan role=\"status\" id=\"copied\">\u003c/span>\u003c/details>\n \n \u003ca href=\"#case\">추리 게임으로 돌아가기 ↑\u003c/a>\u003c/article>\n \u003cfooter>출처: \u003ca href=\"https://www.genrank.com/ko-kr/c/places-cafes\">GenRank.com\u003c/a> · 2026-12-27 주 · 보관판 · 오프라인\u003cbr>\u003ca href=\"https://www.genrank.com/ko-kr/q/cafes-transactional-general\">저가 커피 ↗\u003c/a>　\u003ca href=\"https://www.genrank.com/ko-kr/q/cafes-best-general-3\">디저트 ↗\u003c/a>　\u003ca href=\"https://www.genrank.com/ko-kr/q/cafes-best-general-6\">빵지순례 ↗\u003c/a>\u003cp>오프라인판은 위 날짜의 공개 기록으로 진행합니다. 해결 기록은 이 기기에만 남습니다.\u003c/p>\u003c/footer>\n \u003cdetails>\u003csummary>왜 3번일까? · 최소 질문 수와 해설\u003c/summary>\u003cp>디저트에서 ‘투썸플레이스’ 단서는 3곳과 3곳으로 후보를 나눕니다. 모든 단서를 시험해 더 오래 걸리는 쪽의 질문 수가 최소가 되는 경로를 골랐습니다. 운이 좋으면 더 빨리 끝납니다.\u003c/p>디저트 / 투썸플레이스?\u003cul>\u003cli>있음 → 저가 커피 / 더벤티?\u003cul>\u003cli>있음 → \u003cb>Claude\u003c/b>\u003c/li>\u003cli>없음 → 디저트 / 빌리엔젤?\u003cul>\u003cli>있음 → \u003cb>Gemini\u003c/b>\u003c/li>\u003cli>없음 → \u003cb>구글 AI 개요\u003c/b>\u003c/li>\u003c/ul>\u003c/li>\u003c/ul>\u003c/li>\u003cli>없음 → 저가 커피 / 컴포즈커피?\u003cul>\u003cli>있음 → 저가 커피 / 더벤티?\u003cul>\u003cli>있음 → \u003cb>ChatGPT\u003c/b>\u003c/li>\u003cli>없음 → \u003cb>네이버 AI 브리핑\u003c/b>\u003c/li>\u003c/ul>\u003c/li>\u003cli>없음 → \u003cb>네이버 AI탭\u003c/b>\u003c/li>\u003c/ul>\u003c/li>\u003c/ul>\u003c/details>\n \u003cdetails>\u003csummary>출제 근거 · 서비스별 단서 원장\u003c/summary>\u003cp>같은 측정 주와 산정 방식(v7.3)의 기록을 사용합니다. 질문별 유효 브랜드를 언급 순으로 중복 제거하고 앞 2·3·3개만 남겼습니다. ‘없음’은 이 범위 안에서만 해당합니다. 순위나 추천의 강도를 뜻하지 않습니다. 보관판은 공개 질문 화면을 바탕으로 일부 상호를 줄여 표기했습니다.\u003c/p>\u003ctable>\u003cthead>\u003ctr>\u003cth>AI 서비스\u003c/th>\u003cth>\u003ca href=\"https://www.genrank.com/ko-kr/q/cafes-transactional-general\">저가 커피 ↗\u003c/a>\u003cbr>앞 2개\u003c/th>\u003cth>\u003ca href=\"https://www.genrank.com/ko-kr/q/cafes-best-general-3\">디저트 ↗\u003c/a>\u003cbr>앞 3개\u003c/th>\u003cth>\u003ca href=\"https://www.genrank.com/ko-kr/q/cafes-best-general-6\">빵지순례 ↗\u003c/a>\u003cbr>앞 3개\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth>ChatGPT\u003c/th>\u003ctd>컴포즈커피 · 더벤티\u003c/td>\u003ctd>노티드 · 빌리엔젤 · 백금당\u003c/td>\u003ctd>성심당 · 이성당 · 맘모스베이커리\u003c/td>\u003c/tr>\u003ctr>\u003cth>네이버 AI 브리핑\u003c/th>\u003ctd>컴포즈커피 · 메가커피\u003c/td>\u003ctd>벨뷰그릭요거트 · 이미양과자 · 카테고릭\u003c/td>\u003ctd>성심당 · 이성당 · 궁전제과\u003c/td>\u003c/tr>\u003ctr>\u003cth>Claude\u003c/th>\u003ctd>컴포즈커피 · 더벤티\u003c/td>\u003ctd>투썸플레이스 · 할리스 · 탐앤탐스\u003c/td>\u003ctd>성심당 · 이성당 · 만동제과\u003c/td>\u003c/tr>\u003ctr>\u003cth>Gemini\u003c/th>\u003ctd>컴포즈커피 · 메가커피\u003c/td>\u003ctd>누데이크 · 투썸플레이스 · 빌리엔젤\u003c/td>\u003ctd>성심당 · 이성당 · 태극당\u003c/td>\u003c/tr>\u003ctr>\u003cth>구글 AI 개요\u003c/th>\u003ctd>메가커피 · 컴포즈커피\u003c/td>\u003ctd>투썸플레이스 · 할리스 · 스타벅스\u003c/td>\u003ctd>성심당 · 이성당 · 태극당\u003c/td>\u003c/tr>\u003ctr>\u003cth>네이버 AI탭\u003c/th>\u003ctd>메가커피 · 패스오더\u003c/td>\u003ctd>없음\u003c/td>\u003ctd>애소아소금빵 · 아베베베이커리 · 효자베이커리\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/details>\n \u003cdetails>\u003csummary>수업에서 둘이 함께 풀기\u003c/summary>\u003cp>활동지와 교사용 풀이가 한 장씩 출력됩니다. 한 사람은 AI 한 곳을 몰래 고르고 다른 사람은 브랜드 하나씩 물어보세요. 답이 같아도 질문 순서에 따라 몇 번이 더 걸리는지 비교해 보세요.\u003c/p>\u003cbutton id=\"print\">활동지와 해설 인쇄\u003c/button>\u003c/details>\n \u003c/main>\n \u003csection id=\"paper\">\u003ch1>사라진 서명 / 활동지\u003c/h1>\u003cp>2026-12-27 주 · 출처: GenRank.com · 보관판 · 오프라인\u003c/p>\u003cp>출제자는 한 행을 비밀리에 고릅니다. 탐정은 질문 주제와 브랜드 하나를 정해 해당 칸에 있는지 묻습니다. 답과 맞지 않는 행을 지워 3번 안에 한 곳만 남기세요.\u003c/p>\u003ctable>\u003cthead>\u003ctr>\u003cth>AI 서비스\u003c/th>\u003cth>\u003ca href=\"https://www.genrank.com/ko-kr/q/cafes-transactional-general\">저가 커피 ↗\u003c/a>\u003cbr>앞 2개\u003c/th>\u003cth>\u003ca href=\"https://www.genrank.com/ko-kr/q/cafes-best-general-3\">디저트 ↗\u003c/a>\u003cbr>앞 3개\u003c/th>\u003cth>\u003ca href=\"https://www.genrank.com/ko-kr/q/cafes-best-general-6\">빵지순례 ↗\u003c/a>\u003cbr>앞 3개\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth>ChatGPT\u003c/th>\u003ctd>컴포즈커피 · 더벤티\u003c/td>\u003ctd>노티드 · 빌리엔젤 · 백금당\u003c/td>\u003ctd>성심당 · 이성당 · 맘모스베이커리\u003c/td>\u003c/tr>\u003ctr>\u003cth>네이버 AI 브리핑\u003c/th>\u003ctd>컴포즈커피 · 메가커피\u003c/td>\u003ctd>벨뷰그릭요거트 · 이미양과자 · 카테고릭\u003c/td>\u003ctd>성심당 · 이성당 · 궁전제과\u003c/td>\u003c/tr>\u003ctr>\u003cth>Claude\u003c/th>\u003ctd>컴포즈커피 · 더벤티\u003c/td>\u003ctd>투썸플레이스 · 할리스 · 탐앤탐스\u003c/td>\u003ctd>성심당 · 이성당 · 만동제과\u003c/td>\u003c/tr>\u003ctr>\u003cth>Gemini\u003c/th>\u003ctd>컴포즈커피 · 메가커피\u003c/td>\u003ctd>누데이크 · 투썸플레이스 · 빌리엔젤\u003c/td>\u003ctd>성심당 · 이성당 · 태극당\u003c/td>\u003c/tr>\u003ctr>\u003cth>구글 AI 개요\u003c/th>\u003ctd>메가커피 · 컴포즈커피\u003c/td>\u003ctd>투썸플레이스 · 할리스 · 스타벅스\u003c/td>\u003ctd>성심당 · 이성당 · 태극당\u003c/td>\u003c/tr>\u003ctr>\u003cth>네이버 AI탭\u003c/th>\u003ctd>메가커피 · 패스오더\u003c/td>\u003ctd>없음\u003c/td>\u003ctd>애소아소금빵 · 아베베베이커리 · 효자베이커리\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003cp>1번째 질문 _________________________　있음 / 없음　 남은 후보 ______\u003c/p>\u003cp>2번째 질문 _________________________　있음 / 없음　 남은 후보 ______\u003c/p>\u003cp>3번째 질문 _________________________　있음 / 없음　 남은 후보 ______\u003c/p>\u003cp>4번째 질문 _________________________　있음 / 없음　 남은 후보 ______\u003c/p>\u003cp>5번째 질문 _________________________　있음 / 없음　 남은 후보 ______\u003c/p>\u003cp>6번째 질문 _________________________　있음 / 없음　 남은 후보 ______\u003c/p>\u003cdiv id=\"answer\">\u003ch1>교사용 풀이 / 3번 이내\u003c/h1>\u003cp>출처: GenRank.com · 2026-12-27 주\u003c/p>디저트 / 투썸플레이스?\u003cul>\u003cli>있음 → 저가 커피 / 더벤티?\u003cul>\u003cli>있음 → \u003cb>Claude\u003c/b>\u003c/li>\u003cli>없음 → 디저트 / 빌리엔젤?\u003cul>\u003cli>있음 → \u003cb>Gemini\u003c/b>\u003c/li>\u003cli>없음 → \u003cb>구글 AI 개요\u003c/b>\u003c/li>\u003c/ul>\u003c/li>\u003c/ul>\u003c/li>\u003cli>없음 → 저가 커피 / 컴포즈커피?\u003cul>\u003cli>있음 → 저가 커피 / 더벤티?\u003cul>\u003cli>있음 → \u003cb>ChatGPT\u003c/b>\u003c/li>\u003cli>없음 → \u003cb>네이버 AI 브리핑\u003c/b>\u003c/li>\u003c/ul>\u003c/li>\u003cli>없음 → \u003cb>네이버 AI탭\u003c/b>\u003c/li>\u003c/ul>\u003c/li>\u003c/ul>\u003cp>첫 질문으로 가장 자주 등장하는 이름을 고르면 왜 불리할 수 있을까요?\u003c/p>\u003c/div>\u003c/section>\n \u003cscript>(function play(d,topics,solve,esc){\n const {all,clues,plan}=solve(d.rows),limit=plan(all).cost\n const el=id=>document.getElementById(id),word=c=>topics[c.q][0]+' · '+c.brand\n const link=q=>'\u003ca href=\"https://www.genrank.com/ko-kr/q/'+topics[q][1]+'\" target=\"_blank\" rel=\"noopener noreferrer\">'+topics[q][0]+' ↗\u003c/a>'\n let left=all,history=[],hint=false,finished=false,caseNo=0\n const key='rp7-'+d.week+'-'+d.rows.map(r=>r.name).join('|')\n let solved=[]\n try{solved=JSON.parse(localStorage.getItem(key)||'[]').filter(x=>all.includes(x))}catch{}\n let order=all.slice()\n for(let i=order.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}\n let target=order.find(i=>!solved.includes(i))??order[0]\n function choose(c){\n if(finished)return\n const hit=c.yes.includes(target),before=left.length\n left=left.filter(i=>c.yes.includes(i)===hit)\n history.push({c,hit,before,after:left.length})\n finished=left.length===1||history.length>=limit\n if(finished&&left.length===1&&!solved.includes(target)){solved.push(target);try{localStorage.setItem(key,JSON.stringify(solved))}catch{}}\n draw()\n }\n function draw(){\n el('count').textContent=left.length+' / '+all.length\n el('progress').textContent='해결한 AI '+solved.length+' / '+all.length\n el('turn').textContent=finished?'사건 종료':'남은 질문 '+(limit-history.length)+'회'\n el('suspects').innerHTML=all.map(i=>'\u003cspan class=\"'+(left.includes(i)?'alive':'out')+'\">'+esc(d.rows[i].name)+'\u003c/span>').join('')\n el('log').innerHTML=history.map(({c,hit,before,after})=>'\u003cdiv>\u003cb>'+(hit?'있음':'없음')+'\u003c/b> '+esc(word(c))+' \u003csmall>'+before+' → '+after+'곳\u003c/small>\u003c/div>').join('')\n const options=clues.filter(c=>left.some(i=>c.yes.includes(i))&&left.some(i=>!c.yes.includes(i)))\n const best=plan(left)\n el('ask').hidden=finished;el('end').hidden=!finished\n if(!finished){\n el('help').textContent=hint?'추천 단서 숨기기':'어떤 단서가 좋을까?'\n el('hint').textContent=hint?'추천 단서  '+word(best.c)+' · 어느 쪽이든 최대 '+best.cost+'번이면 구별됩니다.':''\n el('options').innerHTML=''\n for(let i=0;i\u003ctopics.length;i++){\n const group=options.filter(c=>c.q===i)\n if(!group.length)continue\n const row=document.createElement('div')\n row.innerHTML='\u003cstrong>'+topics[i][0]+' \u003csmall>앞 '+topics[i][2]+'개\u003c/small>\u003c/strong>'\n const list=document.createElement('div')\n for(const c of group){\n const b=document.createElement('button'),yes=left.filter(i=>c.yes.includes(i)).length\n b.textContent=c.brand;const split=document.createElement('small');split.textContent=yes+' : '+(left.length-yes);b.append(split)\n b.className='clue'+(hint&&best.c===c?' best':'')\n b.title='있음 '+yes+'곳 / 없음 '+(left.length-yes)+'곳'\n b.onclick=()=>{choose(c);el('case').scrollIntoView({block:'start'});el(finished?'result':'turn').focus({preventScroll:true})}\n list.append(b)\n }\n row.append(list);el('options').append(row)\n }\n }else{\n const r=d.rows[target]\n el('result').textContent=(left.length===1?'찾았다! ':'시간 초과 · ')+r.name\n el('why').textContent=left.length===1?history.length+'번 만에 한 곳만 남았습니다.':'아직 '+left.length+'곳이 가능합니다. '+word(best.c)+' 단서로 더 좁힐 수 있었어요.'\n el('proof').innerHTML=r.lists.map((l,i)=>'\u003cdiv>'+link(i)+' '+esc(l.join(' · ')||'추출된 이름 없음')+'\u003c/div>').join('')\n }\n }\n if(el('refresh'))el('refresh').onclick=async()=>{\n const b=el('refresh'),s=el('status');b.disabled=true;s.textContent='같은 주의 답변을 확인 중입니다.'\n const timer=setTimeout(()=>s.textContent='응답이 늦습니다. 지금 문제는 계속 풀 수 있어요.',1200)\n try{\n const r=await fetch('/edition',{signal:AbortSignal.timeout(8500)})\n if(!r.ok)throw Error()\n const v=await r.json()\n s.textContent=v.week+' 주 · '+v.status\n if(v.week!==d.week||v.status!==d.status){\n const a=document.createElement('a');a.href='/';a.textContent=' 새로 시작하기';s.append(a)\n }\n }catch{s.textContent='연결 실패 · 진행 중인 기록을 유지합니다.'}\n finally{clearTimeout(timer);b.disabled=false}\n }\n el('help').onclick=()=>{hint=!hint;draw()}\n el('again').onclick=()=>{caseNo++;const other=order.filter(i=>i!==target);target=other.find(i=>!solved.includes(i))??other[caseNo%other.length];left=all;history=[];hint=false;finished=false;draw();el('case').scrollIntoView()}\n el('print').onclick=()=>window.print()\n el('save').onclick=()=>{\n const rows=['사라진 서명 / '+d.week+' 주 / '+d.status,'출처: GenRank.com',...history.map(({c,hit,before,after})=>word(c)+' '+(hit?'있음':'없음')+' '+before+' → '+after),'정답: '+d.rows[target].name,el('why').textContent,...topics.map(([name,slug],i)=>name+' '+d.rows[target].lists[i].join(', ')+' https://www.genrank.com/ko-kr/q/'+slug)]\n const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.join('\\n')],{type:'text/plain;charset=utf-8'}));a.download='RankProof-'+d.week+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)\n }\n draw()\n})({\"week\":\"2026-12-27\",\"version\":\"7.3\",\"rows\":[{\"name\":\"ChatGPT\",\"lists\":[[\"컴포즈커피\",\"더벤티\"],[\"노티드\",\"빌리엔젤\",\"백금당\"],[\"성심당\",\"이성당\",\"맘모스베이커리\"]]},{\"name\":\"네이버 AI 브리핑\",\"lists\":[[\"컴포즈커피\",\"메가커피\"],[\"벨뷰그릭요거트\",\"이미양과자\",\"카테고릭\"],[\"성심당\",\"이성당\",\"궁전제과\"]]},{\"name\":\"Claude\",\"lists\":[[\"컴포즈커피\",\"더벤티\"],[\"투썸플레이스\",\"할리스\",\"탐앤탐스\"],[\"성심당\",\"이성당\",\"만동제과\"]]},{\"name\":\"Gemini\",\"lists\":[[\"컴포즈커피\",\"메가커피\"],[\"누데이크\",\"투썸플레이스\",\"빌리엔젤\"],[\"성심당\",\"이성당\",\"태극당\"]]},{\"name\":\"구글 AI 개요\",\"lists\":[[\"메가커피\",\"컴포즈커피\"],[\"투썸플레이스\",\"할리스\",\"스타벅스\"],[\"성심당\",\"이성당\",\"태극당\"]]},{\"name\":\"네이버 AI탭\",\"lists\":[[\"메가커피\",\"패스오더\"],[],[\"애소아소금빵\",\"아베베베이커리\",\"효자베이커리\"]]}],\"status\":\"보관판 · 오프라인\"},[[\"저가 커피\",\"cafes-transactional-general\",2],[\"디저트\",\"cafes-best-general-3\",3],[\"빵지순례\",\"cafes-best-general-6\",3]],function solve(rows){\n const all=rows.map((_,i)=>i),clues=[]\n rows[0].lists.forEach((_,q)=>{\n for(const brand of new Set(rows.flatMap(r=>r.lists[q]))){\n const yes=all.filter(i=>rows[i].lists[q].includes(brand))\n if(yes.length&&yes.length\u003crows.length)clues.push({q,brand,yes})}})\n const memo=new Map()\n function plan(left){\n if(left.length\u003c=1)return {cost:0}\n const key=left.join(',')\n if(memo.has(key))return memo.get(key)\n let best={cost:Infinity,balance:Infinity}\n for(const c of clues){\n const a=left.filter(i=>c.yes.includes(i)),b=left.filter(i=>!c.yes.includes(i))\n if(!a.length||!b.length)continue\n const cost=1+Math.max(plan(a).cost,plan(b).cost),balance=Math.abs(a.length-b.length)\n if(cost\u003cbest.cost||cost===best.cost&&balance\u003cbest.balance)best={cost,c,balance}\n }\n memo.set(key,best);return best\n }\n return {all,clues,plan}\n},function esc(v){return String(v).replace(/[&\u003c>\"']/g,x=>({'&':'&amp;','\u003c':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[x]))});(function experiment(d,topics,compare,esc,start,base){\n const el=id=>document.getElementById(id)\n const archivePage=base&&location.pathname.startsWith('/lab/')\n const address=m=>base+'/lab/'+d.week+'/'+m\n const initial=()=>/^#lab-[1-7]$/.test(location.hash)?Number(location.hash.at(-1)):start\n let mask=initial()\n function show(m){\n  mask=m\n  const {groups,valid,excluded}=compare(d.rows,m)\n  const ties=groups.filter(g=>g.length>1)\n  const names=topics.filter((_,i)=>m&(1\u003c\u003ci)).map(t=>t[0]).join(' + ')\n  el('types').textContent=groups.length+' / '+valid.length\n  el('verdict').textContent=valid.length\u003c2?'비교할 기록이 부족합니다.':ties.length?ties.map(g=>g.map(r=>r.name).join(' · ')).join(' / ')+'의 조합이 같습니다.':'선택한 질문으로 모든 조합이 갈립니다.'\n  el('cohort').textContent=valid.length+'곳을 같은 조건으로 비교합니다. '+(excluded.length?'빈 목록 제외 · '+excluded.join(', '):'')\n  el('switches').querySelectorAll('button').forEach((b,i)=>{\n   b.setAttribute('aria-pressed',String(!!(m&(1\u003c\u003ci))))\n   b.disabled=m===(1\u003c\u003ci)\n  })\n  el('groups').innerHTML=groups.sort((a,b)=>b.length-a.length).map((g,i)=>\n   '\u003cdiv class=\"group '+(g.length>1?'tied':'')+'\">\u003cb>'+String(i+1).padStart(2,'0')+'　'+g.map(r=>esc(r.name)).join(' · ')+'\u003c/b>'+\n   g[0].lists.map((l,j)=>m&(1\u003c\u003cj)?'\u003cdiv>\u003ca target=\"_blank\" rel=\"noopener noreferrer\" href=\"https://www.genrank.com/ko-kr/q/'+topics[j][1]+'\">'+topics[j][0]+' ↗\u003c/a>　'+l.slice().sort().map(esc).join(' · ')+'\u003c/div>':'').join('')+'\u003c/div>').join('')\n  el('task').value=d.week+' 주 • '+names+'\\n브랜드 순서를 지우면 AI '+valid.length+'곳은 몇 가지 조합으로 나뉠까요? 어떤 질문을 바꾸면 결과가 달라질까요?\\n'+(base&&d.status!=='API 확인판'?address(m):'선택한 주제에서 브랜드의 포함 여부만 비교하세요.')+'\\n출처: GenRank.com'\n  el('copied').textContent=''\n  if(archivePage&&location.pathname!==new URL(address(m)).pathname)history.replaceState(null,'',address(m))\n }\n el('switches').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>show(mask^(1\u003c\u003ci)))\n el('dessert').onclick=()=>show(2)\n el('pair').onclick=()=>show(5)\n el('copy').onclick=async()=>{\n  const t=el('task')\n  try{await navigator.clipboard.writeText(t.value);el('copied').textContent='문제를 복사했습니다.'}\n  catch{t.focus();t.select();el('copied').textContent='선택한 내용을 복사하세요.'}\n }\n el('fromgame').onclick=()=>{show(5);el('lab').scrollIntoView()}\n show(mask)\n if(archivePage)el('lab').scrollIntoView()\n})({\"week\":\"2026-12-27\",\"version\":\"7.3\",\"rows\":[{\"name\":\"ChatGPT\",\"lists\":[[\"컴포즈커피\",\"더벤티\"],[\"노티드\",\"빌리엔젤\",\"백금당\"],[\"성심당\",\"이성당\",\"맘모스베이커리\"]]},{\"name\":\"네이버 AI 브리핑\",\"lists\":[[\"컴포즈커피\",\"메가커피\"],[\"벨뷰그릭요거트\",\"이미양과자\",\"카테고릭\"],[\"성심당\",\"이성당\",\"궁전제과\"]]},{\"name\":\"Claude\",\"lists\":[[\"컴포즈커피\",\"더벤티\"],[\"투썸플레이스\",\"할리스\",\"탐앤탐스\"],[\"성심당\",\"이성당\",\"만동제과\"]]},{\"name\":\"Gemini\",\"lists\":[[\"컴포즈커피\",\"메가커피\"],[\"누데이크\",\"투썸플레이스\",\"빌리엔젤\"],[\"성심당\",\"이성당\",\"태극당\"]]},{\"name\":\"구글 AI 개요\",\"lists\":[[\"메가커피\",\"컴포즈커피\"],[\"투썸플레이스\",\"할리스\",\"스타벅스\"],[\"성심당\",\"이성당\",\"태극당\"]]},{\"name\":\"네이버 AI탭\",\"lists\":[[\"메가커피\",\"패스오더\"],[],[\"애소아소금빵\",\"아베베베이커리\",\"효자베이커리\"]]}],\"status\":\"보관판 · 오프라인\"},[[\"저가 커피\",\"cafes-transactional-general\",2],[\"디저트\",\"cafes-best-general-3\",3],[\"빵지순례\",\"cafes-best-general-6\",3]],function compare(rows,mask){\n const valid=rows.filter(r=>r.lists.length===3&&r.lists.every(l=>l.length))\n const groups=new Map()\n for(const r of valid){\n  const key=JSON.stringify(r.lists.map((l,i)=>mask&(1\u003c\u003ci)?[...new Set(l)].sort():null))\n  if(!groups.has(key))groups.set(key,[])\n  groups.get(key).push(r)\n }\n return {valid,groups:[...groups.values()],excluded:rows.filter(r=>!valid.includes(r)).map(r=>r.name)}\n},function esc(v){return String(v).replace(/[&\u003c>\"']/g,x=>({'&':'&amp;','\u003c':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[x]))},5,\"\")\u003c/script>\u003c/html>")</script></html>

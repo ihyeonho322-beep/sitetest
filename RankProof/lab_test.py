@@ -10,7 +10,7 @@ try:
    t.set_default_timeout(3000)
    errors=[]
    t.on('pageerror',lambda e:errors.append(str(e)))
-   t.goto(url)
+   t.goto(url+'/game')
    t.locator('.jump').click()
    assert t.locator('#types').inner_text()=='4 / 5'
    assert 'Gemini' in t.locator('.tied').inner_text() and '구글 AI 개요' in t.locator('.tied').inner_text()

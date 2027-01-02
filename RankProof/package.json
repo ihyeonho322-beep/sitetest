@@ -1,1 +1,1 @@
-{"type":"module","private":true,"scripts":{"test":"node verify.mjs && node test.mjs","build":"node build.mjs","start":"node serve.mjs"}}
+{"type":"module","private":true,"scripts":{"test":"node verify.mjs && node test.mjs && node desk_verify.mjs","build":"node build.mjs","start":"node serve.mjs"}}
