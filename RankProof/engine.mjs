@@ -51,3 +51,15 @@ export function solve(rows){
  }
  return {all,clues,plan}
 }
+
+// Keep the cohort fixed for every subset. Missing lists are not negative evidence.
+export function compare(rows,mask){
+ const valid=rows.filter(r=>r.lists.length===3&&r.lists.every(l=>l.length))
+ const groups=new Map()
+ for(const r of valid){
+  const key=JSON.stringify(r.lists.map((l,i)=>mask&(1<<i)?[...new Set(l)].sort():null))
+  if(!groups.has(key))groups.set(key,[])
+  groups.get(key).push(r)
+ }
+ return {valid,groups:[...groups.values()],excluded:rows.filter(r=>!valid.includes(r)).map(r=>r.name)}
+}

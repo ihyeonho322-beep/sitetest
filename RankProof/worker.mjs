@@ -28,6 +28,9 @@ const movie=/*MOVIE*/''
 const poster=/*POSTER*/''
 export default {async fetch(req,env={}){
  const u=new URL(req.url),p=u.pathname
+ const lab=p.match(/^\/lab\/(\d{4}-\d{2}-\d{2})\/([1-7])$/)
+ if(lab&&req.method==='GET'&&lab[1]===archive.week)return new Response(render({...archive,status:'보관판'},u.origin,+lab[2],true),{headers:{'content-type':'text/html;charset=utf-8'}})
+ if(p.startsWith('/lab/'))return new Response('해당 주차의 보관 기록이 없습니다.',{status:404,headers:{'content-type':'text/plain;charset=utf-8'}})
  if(req.method==='GET'&&p==='/edition'){
  const {week,status}=await edition(env.GENRANK_API_KEY?.trim())
  return Response.json({week,status},{headers:{'cache-control':'no-store'}})
